@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rfi-desktop"
+version = "0.10.9"
+description = "Локальная обработка PDF RFI и подготовка проверяемого Excel"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "PySide6-Essentials==6.10.1",
+  "PyMuPDF==1.26.7",
+  "openpyxl==3.1.5",
+  "rapidocr==3.10.0",
+  "onnxruntime==1.23.2",
+  "numpy==2.2.6",
+  "opencv-python-headless==4.11.0.86",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2", "pyinstaller==6.22.3"]
+
+[project.gui-scripts]
+rfi-desktop = "rfi_desktop.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+

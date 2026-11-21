@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+output/
+build/
+dist/
+release_*/
+reference/
+civil_reference/
+models/
+*.log
+*.lnk
+.env
+.env.*
+github_create_private.py
+github-repository.json

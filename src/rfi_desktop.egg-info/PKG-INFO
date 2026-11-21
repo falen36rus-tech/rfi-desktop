@@ -1,0 +1,16 @@
+Metadata-Version: 2.4
+Name: rfi-desktop
+Version: 0.1.0
+Summary: Локальная обработка PDF RFI и подготовка проверяемого Excel
+Requires-Python: <3.14,>=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: PySide6-Essentials==6.10.1
+Requires-Dist: PyMuPDF==1.26.7
+Requires-Dist: openpyxl==3.1.5
+Requires-Dist: rapidocr==3.10.0
+Requires-Dist: onnxruntime==1.23.2
+Requires-Dist: numpy==2.2.6
+Requires-Dist: opencv-python-headless==4.11.0.86
+Provides-Extra: dev
+Requires-Dist: pytest==8.4.2; extra == "dev"
+Requires-Dist: pyinstaller==6.22.3; extra == "dev"

@@ -1,0 +1,2 @@
+[gui_scripts]
+rfi-desktop = rfi_desktop.__main__:main

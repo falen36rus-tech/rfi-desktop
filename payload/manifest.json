@@ -1,0 +1,1696 @@
+{
+  "version": "0.15.08",
+  "created_utc": "2026-11-21T14:49:47.411915+00:00",
+  "archive": "rfi-recovery-0.15.08.zip",
+  "archive_size": 293178856,
+  "archive_sha256": "2952759600675d2bbd34e4859798a5b944bd9ea33d3d2ed7129521a830b52f3d",
+  "parts": [
+    {
+      "name": "rfi-recovery-0.15.08.zip.part001",
+      "size": 20971520,
+      "sha256": "34ba19ee1c03faaea9ec74beaa15ff657ab0eb8475fa366c85662aa28794f55c"
+    },
+    {
+      "name": "rfi-recovery-0.15.08.zip.part002",
+      "size": 20971520,
+      "sha256": "a598dffec167f46e9a33b9f1d110925b4294114a4ae144f574bf4a725f3375d3"
+    },
+    {
+      "name": "rfi-recovery-0.15.08.zip.part003",
+      "size": 20971520,
+      "sha256": "e2b7cc207b209308796e462acb269663fee9fb317ccef003ff85cba5d1d9563e"
+    },
+    {
+      "name": "rfi-recovery-0.15.08.zip.part004",
+      "size": 20971520,
+      "sha256": "abcf85671bd5813c351093056d17c3932890f8a0f5a286f1d4dfd76b5d938119"
+    },
+    {
+      "name": "rfi-recovery-0.15.08.zip.part005",
+      "size": 20971520,
+      "sha256": "070988cf05fc4d4300868cabd8dd8a5ef0ce9cf87aa3b955c307278d0e419988"
+    },
+    {
+      "name": "rfi-recovery-0.15.08.zip.part006",
+      "size": 20971520,
+      "sha256": "1d522dabaf57b3954d3288c8a47e1101c7746c31ef439c1199a23d5f773ab85b"
+    },
+    {
+      "name": "rfi-recovery-0.15.08.zip.part007",
+      "size": 20971520,
+      "sha256": "c0de5e2c10465e60b2f7761cee37519c5d502840add4aee47ef4e4a845e07364"
+    },
+    {
+      "name": "rfi-recovery-0.15.08.zip.part008",
+      "size": 20971520,
+      "sha256": "fdd4081048da18301ebc8ffc2c1de9428ce259c96f659dde5551dc5ace8898a8"
+    },
+    {
+      "name": "rfi-recovery-0.15.08.zip.part009",
+      "size": 20971520,
+      "sha256": "7c1926b679c8878e0139475e7c27f7d27ad06c379572cb97823574c9e3b5e934"
+    },
+    {
+      "name": "rfi-recovery-0.15.08.zip.part010",
+      "size": 20971520,
+      "sha256": "e012153eb7c24e350448b9c10bc6d177a7038d0cd88f3372df54b28f4d4dadf1"
+    },
+    {
+      "name": "rfi-recovery-0.15.08.zip.part011",
+      "size": 20971520,
+      "sha256": "0900a51c0105efd3554d1b1bce46b6eb8a7874427c9e200861c504a14f1c2a28"
+    },
+    {
+      "name": "rfi-recovery-0.15.08.zip.part012",
+      "size": 20971520,
+      "sha256": "7aa5ddd036853c2867e5d85c57a3c798acb35a26f07ce673685dd038c2f0874c"
+    },
+    {
+      "name": "rfi-recovery-0.15.08.zip.part013",
+      "size": 20971520,
+      "sha256": "9960bb810c1ca2b8d511feb9d7a0452f8374acfc0e1cc151b48db0cbefc549b8"
+    },
+    {
+      "name": "rfi-recovery-0.15.08.zip.part014",
+      "size": 20549096,
+      "sha256": "daa84562eaf6fc4c3950079be4ae8ab64c9b528c03d9d4c4f237a1ff3a037352"
+    }
+  ],
+  "files": [
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_asyncio.pyd",
+      "size": 75056,
+      "sha256": "6e25a06a8dd905c69a65f229a94e892232a9363438183a4f934cf6fbddf53e19"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_bz2.pyd",
+      "size": 88880,
+      "sha256": "df5e5c6023daddba166b3d57265c89764817b3f60ec49d5b9421c4b93f42bccb"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_ctypes.pyd",
+      "size": 131888,
+      "sha256": "61546cbf4d68afdcdc6adb7c092d08776c738062b8696dd8e12b14092cc68c24"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_decimal.pyd",
+      "size": 263984,
+      "sha256": "285ed3ce2f35a250f7501cb3d45e38c157f99545dba277019f523d163329faa1"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_elementtree.pyd",
+      "size": 137520,
+      "sha256": "ba28eeeedc1825e0514a0b5848127b4928f1815443653b12c93e7a47207ec3a1"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_hashlib.pyd",
+      "size": 70448,
+      "sha256": "7947984cd95ac581dea8de194ecc3c8e7de05065b6fcca44746dd1d259ad126c"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_lzma.pyd",
+      "size": 168240,
+      "sha256": "a168fc517c3c150fc4fb95ce75aa3366fb58170d5c29556b1c04bcf890d4b3a1"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_multiprocessing.pyd",
+      "size": 39728,
+      "sha256": "0520362d7dbaa95539515a8d3a0022f737be8204c186a907bdf5a51db0d0793e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_overlapped.pyd",
+      "size": 59696,
+      "sha256": "96e24221154e505906ec83bbd06729cb7699a77bd59f5621963d35c777e3553f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_queue.pyd",
+      "size": 36144,
+      "sha256": "6e38c7901f6a86d6e71dd3b92ceab917f998fdf10b26f5934c239e29811b5563"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_socket.pyd",
+      "size": 87344,
+      "sha256": "a985132c4618d509edf5c571c100e82786d30ff02cc0701e591a67025565b6d3"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_sqlite3.pyd",
+      "size": 127792,
+      "sha256": "721b87599486f1c2b05b54873e629770b145e8e46e158533a87c107d983239d9"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_ssl.pyd",
+      "size": 180528,
+      "sha256": "f4cd52c6bf6e9538a08ba816234b3f5839aa19a419752795c4a3236e69e2f8fc"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_uuid.pyd",
+      "size": 29488,
+      "sha256": "5db074f32ef0dea31f129097e568a3301bebb181027742606b7a985d5e65ab73"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/_wmi.pyd",
+      "size": 41264,
+      "sha256": "63f9c9db12e27dfc1d00dce37248d4ef13cfa3a37cb2f90faca06d45415bcdc4"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-console-l1-1-0.dll",
+      "size": 22872,
+      "sha256": "015bd08815c7b934a8952c3a7578e9ce59f21136e8a880d42bbd414bec2c6058"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-datetime-l1-1-0.dll",
+      "size": 22896,
+      "sha256": "5534812cdbdae94ba45cb216e5eb9af686b853948df54365103555abbbaf9d9a"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-debug-l1-1-0.dll",
+      "size": 22872,
+      "sha256": "837d2b1b2cd03e03fc6ccb050698b6b5763af17c201304872342a5eae9e0a2d2"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-errorhandling-l1-1-0.dll",
+      "size": 22872,
+      "sha256": "de43b165f568c276c00e95acd454e3092f352a18e95874595f4f4658c06d2ec7"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-fibers-l1-1-0.dll",
+      "size": 22872,
+      "sha256": "3cebc45bf479ad74cfabf2c6bfd4994d7ad639ed1221025981d19cedf9ce0416"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-fibers-l1-1-1.dll",
+      "size": 22872,
+      "sha256": "5ef70308bcca628ce6b0e2856b15b1c7ae340c3f9bbbc4c1071d8c191a34a5c3"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-file-l1-1-0.dll",
+      "size": 27008,
+      "sha256": "250ac829f2617bcac1c6e5b8c4f630462e20765863ba573526a3e11bbfb94a9a"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-file-l1-2-0.dll",
+      "size": 22888,
+      "sha256": "ae14079a114733f60ce87b92cba42acd8083c2cd67594e53bc37dc0b97a4b465"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-file-l2-1-0.dll",
+      "size": 22912,
+      "sha256": "914bf26a298713119477ea0a8e7bd43171b91344ebe24fb47ad77c49686e3d87"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-handle-l1-1-0.dll",
+      "size": 22896,
+      "sha256": "ab5489955e371b15f77906c08ec3c7affe2c7a46a08c514ca628768b4478974b"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-heap-l1-1-0.dll",
+      "size": 22872,
+      "sha256": "c70f9644d8377fa39c5b71f2e9734c1400d7598904fdeb772e8502099982dcb7"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-interlocked-l1-1-0.dll",
+      "size": 22888,
+      "sha256": "f8129710188e407bb0e6f46d30aeba277d67b947ece5fe09e883fde2323f3ae6"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+      "size": 22888,
+      "sha256": "5200b16cb2ddc61cfc07373a9a84aa85a3ab50806ca96c879c883275832944c1"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-libraryloader-l1-1-0.dll",
+      "size": 22872,
+      "sha256": "48786fb88b001dcd1f63acea903d3ca9cc0b3060d5a325e3f2f3cbc3bfd53166"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-localization-l1-2-0.dll",
+      "size": 22872,
+      "sha256": "9ec3898f7eba91faa28b51616c211a2689e3a13aeef8de6e13cb674e49d689eb"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-memory-l1-1-0.dll",
+      "size": 22896,
+      "sha256": "3a6cbc524c99e1cd80d5368f5601402a37ad602528b1ab628093573ef638eb3b"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-namedpipe-l1-1-0.dll",
+      "size": 22888,
+      "sha256": "97145ef89c44949fcf0f04ac834a8bc7d687ef49ee73ae9fc32f3c11136b7201"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-processenvironment-l1-1-0.dll",
+      "size": 22872,
+      "sha256": "8bc7c10b1851aea644e9c9f381cdb935e091fee6b0be3d3aedc6fffaac96adb7"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-processthreads-l1-1-0.dll",
+      "size": 22912,
+      "sha256": "d8030b777617c71f0f94564607699dbf7561487d779db9756aed378c5675213f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-processthreads-l1-1-1.dll",
+      "size": 22872,
+      "sha256": "f5e676713340f73a03a3d41a6ec9883b431da7d16c7f07bd0a920fb80e6c0753"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-profile-l1-1-0.dll",
+      "size": 22872,
+      "sha256": "f023d47e44d3eea6b0743580f57e8c6ba81e79d5ebfa7da26250076c647b980e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "size": 22888,
+      "sha256": "9746d8930704153578a628c010638a5f818ffe5a927e25591b108e256dc6afca"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-string-l1-1-0.dll",
+      "size": 22896,
+      "sha256": "7c53ae24c982d16ffd1bf7f918d115b11b7f30e57bc7feaa18cb9781e4abb926"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-synch-l1-1-0.dll",
+      "size": 22896,
+      "sha256": "56d9d62ca5dba79a6581b8d574a7d8b2a64a5ecb71e47dcf06ed0285708b1859"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-synch-l1-2-0.dll",
+      "size": 22888,
+      "sha256": "f6482bbec5612c39ecb4822787a333f2b7570f7a5f922a4059be41ba957bb372"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-sysinfo-l1-1-0.dll",
+      "size": 22896,
+      "sha256": "272d02765fdd3582618236c2d309abba069642f9bc1062ede069d0c144e17007"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-sysinfo-l1-2-0.dll",
+      "size": 22912,
+      "sha256": "8a0900788859d0eb51c2f48f50cc6ed376a120b518100fa20e11d7702ccde260"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-timezone-l1-1-0.dll",
+      "size": 22896,
+      "sha256": "ff35de6c03812b332e140f17dade25c5dd4775156da9eeb1eaae3fddd27236ec"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-core-util-l1-1-0.dll",
+      "size": 22896,
+      "sha256": "191ef3e98641a57296f19d572d8eb62489470ff1ef6030d136af170c2f835173"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-conio-l1-1-0.dll",
+      "size": 22872,
+      "sha256": "54ee5ec719a051496ff60aa00dbeaa94b9a7d2cdac27fe9b7317f1a666b6a2aa"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-convert-l1-1-0.dll",
+      "size": 26992,
+      "sha256": "8b94662429171019fcd63c70bbf2095a075170599704a5e7dcdbe3da13f3a429"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-environment-l1-1-0.dll",
+      "size": 22912,
+      "sha256": "39e5929593709e8af3bc9e0a75ec1155778d6f4a247f4cdfc58928ad6db88434"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-filesystem-l1-1-0.dll",
+      "size": 22872,
+      "sha256": "5a8ecebac32edf4e1f3c5c6c1c8ea1a1add6cda4f9c9cb26f752fb295bea6865"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-heap-l1-1-0.dll",
+      "size": 22872,
+      "sha256": "c71080cbcb43bf1f8f3e391deb12a582eb0abefc80946f340675a2c616e4feb4"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-locale-l1-1-0.dll",
+      "size": 22896,
+      "sha256": "6c68648e524187e03c4ad9aaa4a99113c6ee9f29fb39cc0ed93f951975138e63"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-math-l1-1-0.dll",
+      "size": 31064,
+      "sha256": "d4fbcccbe29371cbce431e43b2eb4f7ba9a6f04a3d740a071f02457a505e9dc8"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-private-l1-1-0.dll",
+      "size": 76120,
+      "sha256": "29bf3d90617d3781d19b332d6ceb9f20ba5ce082ec74bf6c34d5d4aee56e48a1"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-process-l1-1-0.dll",
+      "size": 22896,
+      "sha256": "47c1935942e3ac0812e4dcf18c0e265e565f0194a3349111c299712f5565f7ac"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-runtime-l1-1-0.dll",
+      "size": 26968,
+      "sha256": "72adc1b3677e0814d9c4ebf0964000e84bb2acf67336c8963061665e44f78029"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-stdio-l1-1-0.dll",
+      "size": 26968,
+      "sha256": "900afc3989673c9bb1a687ed38c192f46db9e6ba6d11a668898a539e7fc23798"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-string-l1-1-0.dll",
+      "size": 26968,
+      "sha256": "fcf12466cc12fd3b73611fc0763a5a1f9d44e90349513c34a0c83b0f36421793"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-time-l1-1-0.dll",
+      "size": 22912,
+      "sha256": "886e57c4a6adb299b38f02945369f590a67da4e79a798359fc60aaa067212d7c"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/api-ms-win-crt-utility-l1-1-0.dll",
+      "size": 22912,
+      "sha256": "5f8f26b216ade615b67a41f6fbbb910972fc6153315a65bb8f09912be50215b1"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/assets/app_icon.ico",
+      "size": 13796,
+      "sha256": "d9fb784eaeac28c71161ec6b7bb4d6badf6bb468d030ffc471c3ba6f478f89ca"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/assets/app_icon.png",
+      "size": 4356,
+      "sha256": "318ced123d002291d0c87b1dffa544e52754edb2e8b6bb552ca4a0d3ebf837e3"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/assets/app_icon.svg",
+      "size": 614,
+      "sha256": "46a684611d08c6a6aa458785f4b2d4644cd66f776ca80264ca426b43e991ee78"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/assets/windows_ocr.ps1",
+      "size": 2999,
+      "sha256": "d6d9c90c1299a600d154f45293eb81ec00342cc3ae0f525a83da6299e1b36e47"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/assets/windows_version.txt",
+      "size": 677,
+      "sha256": "5c6cf291f569afe61e75d2a3c3d652af670a7cf2d2ccf86211edf2e17c260bd1"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/base_library.zip",
+      "size": 1331146,
+      "sha256": "bab24eb1ddac980f577d87932364e27090651c587139b69cb138c1968461d8a3"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/certifi/cacert.pem",
+      "size": 235863,
+      "sha256": "2ef52ad56b4803e264045c915e55c236cbfa045b84b81efefc218a19eb44bd2b"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/certifi/py.typed",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/charset_normalizer/cd.cp312-win_amd64.pyd",
+      "size": 115712,
+      "sha256": "2bdbc0805f85565d76f8d6166e451bfafa6d5490b06b36c9f423cd0102b4f149"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/charset_normalizer/md.cp312-win_amd64.pyd",
+      "size": 208384,
+      "sha256": "b08be5d29125f39a92e22d0abe4b9160753f7a790fffd07258319a8e16394afa"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/__init__.py",
+      "size": 6793,
+      "sha256": "957a91bfd98ffb07a10cd789b7c5c46806568476b61e34c7ad56a00092b981a5"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/config-3.py",
+      "size": 748,
+      "sha256": "de28c7b5213cca148f09469916584611b3d66c1c8c432880259d6a3a92380213"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/config.py",
+      "size": 123,
+      "sha256": "d9e401b9a67304d69c48a494a485d106b534e02bf5776211c09f09bd671b295d"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/cv2.pyd",
+      "size": 74698752,
+      "sha256": "cb94fb2b0224b1ea1dffef2e69ed56467df2c57f00b8ce88c89ff76a08b39d00"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/data/__init__.py",
+      "size": 73,
+      "sha256": "f4ce16721ed7f623a4dcc443ba600d1856db610cb2c3d53c13a8ca028cc68f6d"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/gapi/__init__.py",
+      "size": 10621,
+      "sha256": "74f5fd2a142a31b0a4707b70c0be3637f0fbf8a940eec4372e7ba87e5a5cedb8"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/load_config_py3.py",
+      "size": 271,
+      "sha256": "ff583a5874be8f848e73c2f61b3a71680995926479c9bc436e6565c5cce7ca07"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/mat_wrapper/__init__.py",
+      "size": 1164,
+      "sha256": "c44707ea1c76f35518ae572b6c1989d76c2ada7e850432e41805dfe112d4e306"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/misc/__init__.py",
+      "size": 38,
+      "sha256": "495bd79594cce174673e372c85c4dd8f4ffdf2b3a73fd4623955b0d55de0d462"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/misc/version.py",
+      "size": 95,
+      "sha256": "c93a418793fcb15b9b4316c0741b8336740e490e94f3b7d1ebe8cd5f6f23815c"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/opencv_videoio_ffmpeg4110_64.dll",
+      "size": 27954688,
+      "sha256": "f0460320ac08c074bdf6d5a19f5c13d204e585e85030fdd40e20a3c0b3adeb67"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/typing/__init__.py",
+      "size": 5519,
+      "sha256": "16e1925dbec0665b749a178e97b870d79bf7d74bf0a451cd170d55a2b7f635f4"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/utils/__init__.py",
+      "size": 344,
+      "sha256": "2b16990b35b569af1ca7239dc10f7b24ec62f27a46626b1e2f1271d2e1aa3554"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/cv2/version.py",
+      "size": 96,
+      "sha256": "fd8527c9e2bc6ebb6b84fdbcaa29cda6382f059d3fadc1009ac0544344bce7e6"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/libcrypto-3-x64.dll",
+      "size": 7449904,
+      "sha256": "0e6644c4ad20628e065ce5e289932693c3533a459fa133d413693f0c30a9a480"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/libffi-8.dll",
+      "size": 43824,
+      "sha256": "c5ae4dad3cfd76b1ca59b87505079382072f8eb1cde719fcd7c729fceebf898b"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/libssl-3-x64.dll",
+      "size": 1336624,
+      "sha256": "66b09db0752ca11ed52d2026eeae3657f8006f8eb68573750a1681e4db451c09"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/models/ocr/ch_PP-OCRv4_det_mobile.onnx",
+      "size": 4745517,
+      "sha256": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/models/ocr/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "size": 585532,
+      "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/models/ocr/cyrillic_PP-OCRv5_rec_mobile.onnx",
+      "size": 8074092,
+      "sha256": "90f761b4bfcce0c8c561c0cb5c887b0971d3ec01c32164bdf7374a35b0982711"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/msvcp140.dll",
+      "size": 643512,
+      "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy/_core/_multiarray_tests.cp312-win_amd64.pyd",
+      "size": 64000,
+      "sha256": "24adbe4bbf7b2a6208aeb800d11b8b6957c925d3c796552b3a55e1b4e278754e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy/_core/_multiarray_umath.cp312-win_amd64.pyd",
+      "size": 4178432,
+      "sha256": "d98a8f4ce703bf7158f639d24ff4a55ece2753a306a3f7074b4fa670660afee5"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy/fft/_pocketfft_umath.cp312-win_amd64.pyd",
+      "size": 279040,
+      "sha256": "25cc37acd3d849c0fde1e0dc0112979dec4ec4279b7826d1a45395fe966068c9"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy/linalg/_umath_linalg.cp312-win_amd64.pyd",
+      "size": 108032,
+      "sha256": "88c8d38d7b2f483542442292e149ca335462d1467b8e835b00a71a8b27125cf5"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy/random/_bounded_integers.cp312-win_amd64.pyd",
+      "size": 208384,
+      "sha256": "0434a5b271f935deb8623bb8663f33132a70a8f4d1936c14432e16d4f6eb46fc"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy/random/_common.cp312-win_amd64.pyd",
+      "size": 152064,
+      "sha256": "9a39d43e0ef73dfb5a8b1abce92ff0063bffcd580d8be275f468961b24b153af"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy/random/_generator.cp312-win_amd64.pyd",
+      "size": 714752,
+      "sha256": "6dde7168fc52dcad27779d45dcc6828b91ec0d05bb6094c86d6aff8a1ee8e1b3"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy/random/_mt19937.cp312-win_amd64.pyd",
+      "size": 83456,
+      "sha256": "3331809b214fc30e2fc167f742ca3b1a84b567d185d4194fa8893a032010eeb4"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy/random/_pcg64.cp312-win_amd64.pyd",
+      "size": 93696,
+      "sha256": "448b71a0b7d9037d9655008fbc3081070fa801f757b83f9a3ee6e0934c095aa8"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy/random/_philox.cp312-win_amd64.pyd",
+      "size": 77312,
+      "sha256": "9c989e7b0fc383e2fa5aa15de2f17c5875b690dc64c44891ee1e1d54ce7cac4a"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy/random/_sfc64.cp312-win_amd64.pyd",
+      "size": 60416,
+      "sha256": "5732d38725cb5177c9de1e1d4bdb67389283a53986f87a5e52ca9255ec98c733"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy/random/bit_generator.cp312-win_amd64.pyd",
+      "size": 163328,
+      "sha256": "eef81bf02fa9f387d6c4a18d52b22af58b737c01608f0d594130586a06022807"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy/random/mtrand.cp312-win_amd64.pyd",
+      "size": 603136,
+      "sha256": "339f40f24231643777de36d5ff8121a07ccf2c4a66add63307d25f9d431c9928"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy-2.2.6.dist-info/DELVEWHEEL",
+      "size": 446,
+      "sha256": "513b04bcaa783e2cee07d76110f470d50fd5f12599006a93953588607f61c953"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy-2.2.6.dist-info/entry_points.txt",
+      "size": 172,
+      "sha256": "e265c336124343d187a8c05e449f01dcf962c531669171aa537455b9a736d2ad"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy-2.2.6.dist-info/INSTALLER",
+      "size": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy-2.2.6.dist-info/LICENSE.txt",
+      "size": 47709,
+      "sha256": "14256cc3a2c9d32ac284da96b937feb44f72dd90bee2317ac3020166846ad99d"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy-2.2.6.dist-info/METADATA",
+      "size": 60844,
+      "sha256": "229f3544b02805e0f6a12030e155d8a45fd3a4100b3291574175e6a76f20e1e1"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy-2.2.6.dist-info/RECORD",
+      "size": 108709,
+      "sha256": "2b42386726b6e57d35f9b263a993fcb22689a4a4fdc3a200ced3de5636b00e46"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy-2.2.6.dist-info/REQUESTED",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy-2.2.6.dist-info/WHEEL",
+      "size": 85,
+      "sha256": "e743de01ba6503a3e4234858398a1e69c07d512d51e8482ec9f3a7b1c707d165"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy.libs/libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "size": 20390912,
+      "sha256": "6547e9fb966e9773caee2755e91a8bf4d6f3a2f0eebf9646b0158f8675ea4ab5"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/numpy.libs/msvcp140-263139962577ecda4cd9469ca360a746.dll",
+      "size": 575056,
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/onnxruntime/capi/onnxruntime.dll",
+      "size": 15709728,
+      "sha256": "462ea8e85b881b26388c595f96b1b9b39e57565aa4725fe29136695c1ead179f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/onnxruntime/capi/onnxruntime_providers_shared.dll",
+      "size": 22048,
+      "sha256": "2bd2e339386d268a3770b0214844ea94824194652319ab11064a4ef13f9a4abb"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/onnxruntime/capi/onnxruntime_pybind11_state.pyd",
+      "size": 19322440,
+      "sha256": "b35dc29d1caac3ea8d835023ddfff0aef822d35162f1ba4eb7eaaa66cb4a74bb"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PIL/_avif.cp312-win_amd64.pyd",
+      "size": 7893504,
+      "sha256": "3c31d65c8b3b4c91ac2838d5c843a6b2479d775b6904fe654d60b56d41772411"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PIL/_imaging.cp312-win_amd64.pyd",
+      "size": 2662400,
+      "sha256": "7140f56d38dd6cd51512f8122386bcb914c5df2a82eb5f719c973527d9213cee"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PIL/_imagingcms.cp312-win_amd64.pyd",
+      "size": 275456,
+      "sha256": "2640857cace64d69735bdcaa3987e9ad70f85168abc1a8662079c77ac44b5301"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PIL/_imagingft.cp312-win_amd64.pyd",
+      "size": 2250752,
+      "sha256": "985228f6086171978abb5d04f2f625c489fdc9d7f0a92f2077a621ff184a599e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PIL/_imagingtk.cp312-win_amd64.pyd",
+      "size": 14336,
+      "sha256": "e1c87f73e96d2269395624d03b3808300f4b0f795f5fad1ecc3d1492e5dcc7c2"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PIL/_webp.cp312-win_amd64.pyd",
+      "size": 415744,
+      "sha256": "bb9c64d38a6e4857bd3358e14dbe6cf3a4593b1efcd1185fdba1ef8931550896"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/pyclipper/_pyclipper.cp312-win_amd64.pyd",
+      "size": 222720,
+      "sha256": "19123cdf15a7cfc6611f69bd13214c817a15d995cedc4f3d4bc777eb39348baa"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/pyexpat.pyd",
+      "size": 226096,
+      "sha256": "728f6f2ed737f624b38d354e2c75aca9851d7fe4d50053449c8e1cfb16c85ca6"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/pymupdf/_extra.pyd",
+      "size": 190464,
+      "sha256": "92b313de5650dbe877efbb9863ffc1ed8f70bc34d822e6994a28e893ad91fd68"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/pymupdf/_mupdf.pyd",
+      "size": 11894784,
+      "sha256": "359a3961c7a6f750bd1620314c5235191be7da98cd47653792d48eceb1c93951"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/pymupdf/mupdfcpp64.dll",
+      "size": 24855552,
+      "sha256": "caa04a8fb15bc07ab4c5a28fe877c7819db2f21e18a2a6e48394b87070ed80f1"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/pyreadline3-3.5.6.dist-info/INSTALLER",
+      "size": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/pyreadline3-3.5.6.dist-info/licenses/LICENSE.md",
+      "size": 2250,
+      "sha256": "8fc4d8de61b40533023b16e64528d13371a2e9c68677df79ed5e93ba570471bd"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/pyreadline3-3.5.6.dist-info/METADATA",
+      "size": 4671,
+      "sha256": "2f978d86139385f1cfd49f456ac474bec6f61781b08a6e41d09df3f43bc487dc"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/pyreadline3-3.5.6.dist-info/RECORD",
+      "size": 7824,
+      "sha256": "dcc9834411a07ef21599b5a4b76c1be9a26888ea0ac2aca052c4ba235f82b396"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/pyreadline3-3.5.6.dist-info/top_level.txt",
+      "size": 21,
+      "sha256": "8c5019700560d56cddb148e881866fcaa48c68100ddfcb2a5197a671a0f117d1"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/pyreadline3-3.5.6.dist-info/WHEEL",
+      "size": 91,
+      "sha256": "69e6228a0d35958183cc1812f07c565ce837b95eb51bd8a33acba9fa4f68d6c9"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/MSVCP140.dll",
+      "size": 550112,
+      "sha256": "fed81c4a12d695e3a2907c103bc72a3c6e019052d4ccb98d398b497f799c33da"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/MSVCP140_1.dll",
+      "size": 28384,
+      "sha256": "d1a0601e781cab04c8dfd46a488ee8dcf3245092532852e2036f1195845c4c4e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/MSVCP140_2.dll",
+      "size": 272608,
+      "sha256": "2a0208e4a14e87042469efa481d1f32220bf2a7b7b501173db83c3668fff6669"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/opengl32sw.dll",
+      "size": 20640480,
+      "sha256": "d99abed5dd0b73e48e30999441ba1bdf501866112acb511b9c7b8d1f7c9ee17a"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/generic/qtuiotouchplugin.dll",
+      "size": 103648,
+      "sha256": "eb47fa2bfa3aae61688d95a6d388cdbd38cf43e3923dfc2b0ef14ebb34dfd6f7"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/iconengines/qsvgicon.dll",
+      "size": 72416,
+      "sha256": "3f66ac0998c04cec2d47740d60757b4f12b6ff0a06e8ab28221144b948c5cc3c"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/imageformats/qgif.dll",
+      "size": 48864,
+      "sha256": "298f7eff077ca6c2e893a9a6d62e462ec22d0dd1883d621ecd5b8a2a9482883c"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/imageformats/qicns.dll",
+      "size": 57056,
+      "sha256": "a13daae18065d7de6898e2601ff72c940ca318dbee5fc7b39159e67c7d87085c"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/imageformats/qico.dll",
+      "size": 46816,
+      "sha256": "14f70ef89e17d16bd6044fbb6f53f3a1ae3e06c9ce2be87756249a363de9033a"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/imageformats/qjpeg.dll",
+      "size": 578784,
+      "sha256": "a4a896f110e37ad80d4eaffe0872cd8268eccd44ef26d266c33cd0582a67720a"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/imageformats/qsvg.dll",
+      "size": 40160,
+      "sha256": "e5749826d97cafedf486d99a66f788e5e61800826fad1c8d35678bbb861f8c20"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/imageformats/qtga.dll",
+      "size": 39136,
+      "sha256": "48c443396589c345e5f0f8b8847075ea6f2c1ea251c07437f06fe0c8da27d791"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/imageformats/qtiff.dll",
+      "size": 442592,
+      "sha256": "3097489434ff0c194a4112831bcb0e572186e56d7cd1fd2a0c142e6c859d9c9e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/imageformats/qwbmp.dll",
+      "size": 37600,
+      "sha256": "c0be12d7d6683bf8451817e3d8101870eff43c9a0a5d81336b7eef6740a6c412"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/imageformats/qwebp.dll",
+      "size": 563424,
+      "sha256": "242dae70000513d6c69575fb9cfcc2986705d81cb6250cdb9d62ab65a488508a"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/networkinformation/qnetworklistmanager.dll",
+      "size": 71904,
+      "sha256": "622647fd3edf73c811eeec6de1bc6ffcac3774136d42e1f3b3cd65f2112b989e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/platforms/qdirect2d.dll",
+      "size": 1079520,
+      "sha256": "a595f5ffa4c2575d21a0e2eafbbf9a046e7c47bcff4d7cb58ad4a847db6d7808"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/platforms/qminimal.dll",
+      "size": 62688,
+      "sha256": "c0358f84c8c4a445f273acfc4976cff8689a12b499e7d62a9268a4a7735a7dd8"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/platforms/qoffscreen.dll",
+      "size": 114912,
+      "sha256": "2c1dc80c79ee5d5f09c2e35ef4044632ab00ab7f236854753215c4d41038711d"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/platforms/qwindows.dll",
+      "size": 998112,
+      "sha256": "404b04da69045fff4dfe67572dc09f58673f13e7dbe6f66657fe80cb3d543c05"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/styles/qmodernwindowsstyle.dll",
+      "size": 224992,
+      "sha256": "3df96754de4e72a8bfd63f90549564899a0f259508a75e32f88a0dee002d0079"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/tls/qcertonlybackend.dll",
+      "size": 104160,
+      "sha256": "1ca876b9d465268135478b8d7ff669c80baf3cdbab61cf237983b06b10f38a52"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/tls/qopensslbackend.dll",
+      "size": 317152,
+      "sha256": "a89c68b6f98428f91fd08d2535943e70d8e4ff5d31d13b437fa34f498713d3d9"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/plugins/tls/qschannelbackend.dll",
+      "size": 263904,
+      "sha256": "15576043ee77dd219db86661b21e84059c4374ef00ef9105e7d5f2f085ac8488"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/pyside6.abi3.dll",
+      "size": 260832,
+      "sha256": "668d2e42c5afbf9c9a2caec299694ad51ff4d67e962f18cd745382a8b6e3dfb2"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/Qt6Core.dll",
+      "size": 10098912,
+      "sha256": "c7f6a8b9f2f4e67e50f37662102be9e987a7a061f882112a4982a2446d83662f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/Qt6Gui.dll",
+      "size": 9521376,
+      "sha256": "7b8f64dda29a859755d04622f0dae11282b1598bf027e0b6f4c722e72fc312df"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/Qt6Network.dll",
+      "size": 1763552,
+      "sha256": "4090ae938fdef2c270126e5e6dd93888cacd523bf2312c3ec1f61f471c6aa721"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/Qt6Svg.dll",
+      "size": 628448,
+      "sha256": "cdf05398db655e16c4f553bd40bd5490ec188413189d0c32c87b9ae7783fa29b"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/Qt6Widgets.dll",
+      "size": 6572768,
+      "sha256": "1ada9f5b3ca6828f1301ce56cf7fc95eb240b53bfdea15a9cef0cfa6b2077389"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/QtCore.pyd",
+      "size": 3270368,
+      "sha256": "d2bd091416eb60b1fd051cc65a42f3efd4db5521b1f1479bba11d44c4d537125"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/QtGui.pyd",
+      "size": 3867872,
+      "sha256": "c2767ba411264cade8698b7fbc089943b5ddbb141ec6a4bbeab56af51320c88e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/QtNetwork.pyd",
+      "size": 1000160,
+      "sha256": "945d095a3d086f9115cbad857cd1768af0be1ea1ba9f94aa489c0e3563400702"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/QtWidgets.pyd",
+      "size": 4805344,
+      "sha256": "e09a727f70d027c5dcef08e4bb1c2016d47550104e3ebf3cc1fb36787b1403e7"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_ar.qm",
+      "size": 104,
+      "sha256": "b11333c520ccd8e375cde20985df402d586a1a95e0796313bbeb9f717d4db22e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_bg.qm",
+      "size": 91,
+      "sha256": "1e22ee126ec9f76031d880285a907b3a0c4510392319ff700dcdee964abbb1ad"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_ca.qm",
+      "size": 91,
+      "sha256": "17ab2623c7f6e8def44b3dbcb517544185817d65f1298ddb10ef71136f232bdc"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_cs.qm",
+      "size": 95,
+      "sha256": "c585918fb1d4821a054ea40bdcf279f275ca76c88a5793f433dac6a611ac7e8f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_da.qm",
+      "size": 91,
+      "sha256": "f6773c672acb73fdef6e092060d69d1e5dfee840012bac912d1e92de28714386"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_de.qm",
+      "size": 91,
+      "sha256": "0401c316aa3b50a172eb44a4ff1ec384924073beec7c928ef888ec48e4612688"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_en.qm",
+      "size": 33,
+      "sha256": "494ac9a2b2cb2fdeced353f4a9f898ed8dcf616e9bc667438c62681e3f7f79cf"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_es.qm",
+      "size": 91,
+      "sha256": "648ed4519bc45d7a4779479a7626ea16cf9aa23e93a0b178546cc47bea0591ab"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_fa.qm",
+      "size": 84,
+      "sha256": "3f4c989c6b2990d80cc6299408214b31698923b52f154483b3371875de91f88e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_fi.qm",
+      "size": 91,
+      "sha256": "342d01c7eeb234e431d0506821c4cd03c0433115d8d63fee3357be2331858879"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_fr.qm",
+      "size": 91,
+      "sha256": "c896a38892a92346b033793d56440993236b23e47e06f3974afdb0552f628387"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_gd.qm",
+      "size": 70,
+      "sha256": "49df855a004a17950338af3146466f6df4d5852410bd0b58ea80e0d0203a9d24"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_gl.qm",
+      "size": 323590,
+      "sha256": "204a01ac7deb6b5bae193afecbd1e50d18c73bf7d94badeb2bbfdf6123c4ed93"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_he.qm",
+      "size": 57,
+      "sha256": "36f01fff2f25e116d4b7af78097b7e49520fd5b7fb6fb120e40be228c05c045f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_ar.qm",
+      "size": 8743,
+      "sha256": "222088c9752d1cc3bab985ef2dc77e5ae78578dce18a61ec15b39f02e588163d"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_bg.qm",
+      "size": 10599,
+      "sha256": "cbcdd1e0bbae332d80ddb0a286056f17c824fa28d353d7fdf12fc97d9f6fe054"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_ca.qm",
+      "size": 7426,
+      "sha256": "8c98b5ee246e18397d0de7bd76b2891773a975553ec5dcdce42f8a696e5b34de"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_cs.qm",
+      "size": 15297,
+      "sha256": "4ac56fc63e400943bab13f1d4c418502138908e1d488c24aee6131d3d17552aa"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_da.qm",
+      "size": 4795,
+      "sha256": "6bb092552a398687119f6d52145f04bf8373977446d8f00c0dcbd56b96829f0f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_de.qm",
+      "size": 7569,
+      "sha256": "037bc99abf98571ae9375c2513536c15b571d66406c36c1de447b547ff539c07"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_en.qm",
+      "size": 33,
+      "sha256": "494ac9a2b2cb2fdeced353f4a9f898ed8dcf616e9bc667438c62681e3f7f79cf"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_es.qm",
+      "size": 10704,
+      "sha256": "fd16b279f8cf69077f75e94d90c9c07a2afff3948a579e3789f5ffb5e5f4202d"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_fr.qm",
+      "size": 3573,
+      "sha256": "875ee2dcdc64e3dea888d84048e382d3921a175f12847de2e6b1cb12ad9add50"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_gl.qm",
+      "size": 10891,
+      "sha256": "7399a248609974773f60866c87b78ea7dfbc4f750313d692f7886cd763883c9f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_hr.qm",
+      "size": 5170,
+      "sha256": "8c8cc3c5b1ab2b074f82937001b896603420ef75592b3b78172177360dd7ea61"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_hu.qm",
+      "size": 7255,
+      "sha256": "7be32e015119c969453abb6e8f3fb377963a69fafb10c27b796737b5eb283eaf"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_it.qm",
+      "size": 10612,
+      "sha256": "316fe8d0815e2b4b396895beb38ef1a40431915b5e054df80f4c0cd556f26e4b"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_ja.qm",
+      "size": 7917,
+      "sha256": "ae603b2c0d434d40cde433ffcba65f9ee27978a9e19316007be7fe782a5b8b47"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_ka.qm",
+      "size": 7091,
+      "sha256": "159c74f94b384b5ee6afdf38b6cfc4806bc99ecf73be02d4a7021d4ceba7ec7e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_ko.qm",
+      "size": 5708,
+      "sha256": "f11c64694e8e34e1d2c46c1a1d15d6ba9f2db7b61de4fdf54eca5ab977c3e052"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_nl.qm",
+      "size": 5087,
+      "sha256": "44a8a0daf775d14352180052d13f623814d7bdf98e2c5c80144b7bf74214e3b0"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_nn.qm",
+      "size": 6934,
+      "sha256": "4c8a7213942078e4f72f5babd26c41b77ace70189714a58b5504a7d5ad0193dc"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_pl.qm",
+      "size": 9673,
+      "sha256": "cc6cb4d8c54086224672f2e49e623c8cb7c0c1cd65b8d5ecd42fc9ba3a6065bd"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_pt_BR.qm",
+      "size": 15776,
+      "sha256": "17a164045c0fc53d0507cfc90c3970fe1afdfa1c4a8e5c881d34fa1f86a821bf"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_ru.qm",
+      "size": 7288,
+      "sha256": "557b644e6da5f1ec720ef93965617087e4d1f40b2494cc5aa524cf3796108de7"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_sk.qm",
+      "size": 10388,
+      "sha256": "f41e33e1d790bd0d3eb180f1f875bc191fe74773628f25c2cad95e1402e66867"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_sl.qm",
+      "size": 10363,
+      "sha256": "2ec955e662407ebcd8dcdae5aaa21e4108e0b5b0aee0e9db712c27072943535f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_sv.qm",
+      "size": 6941,
+      "sha256": "15185617ba6069a826e1c44d50d07da3477daf9d92931c75f55b53155f4d26c2"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_tr.qm",
+      "size": 6723,
+      "sha256": "81da2f88cd624097581f2d29b10311796bcd9ab289e65883346d276110542d28"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_uk.qm",
+      "size": 9750,
+      "sha256": "497cfc473684692ee44d7a3795e8fb2270c57069fd9eb98a615dd29ab9be8a7c"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_zh_CN.qm",
+      "size": 5115,
+      "sha256": "e256d1f6034a5a5521c62f129f91731216e474f71e1d9caea3d3dcb11b670deb"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_help_zh_TW.qm",
+      "size": 5160,
+      "sha256": "40112812abb43853d678cc6d97729f21f21b3a7321c827fc9d18f6c936447d1e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_hr.qm",
+      "size": 102,
+      "sha256": "fc9e4146f33be3d09b234be01e56235d3037d8d82d64f0700b4d4a6e253a61a7"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_hu.qm",
+      "size": 84,
+      "sha256": "c2fa649f167cdb801d1cc0cb69c1d93594fd5bf8c0b7e79b969935da5c3e19aa"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_it.qm",
+      "size": 91,
+      "sha256": "9e7a18bc20ebeec54baaaf41c918a74534511271f796dffffd0f9b9ec31c68d3"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_ja.qm",
+      "size": 84,
+      "sha256": "0f5fe50452947d1ee9755249d860354bff6977279b4c496a5bc77e5b89dd745e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_ka.qm",
+      "size": 94,
+      "sha256": "00b67c6dfc255079b5b98a5640f82519c96b2520a028682fba4078b39d743eaa"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_ko.qm",
+      "size": 84,
+      "sha256": "1d254b535e1cb35cbcad8210b15b89f4488159826bf35b4504696263dd102fa3"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_lg.qm",
+      "size": 57,
+      "sha256": "6ba668501f4c040c66da1bdc022362da3c8cf663da6aa484cbdb599028da98ed"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_lt.qm",
+      "size": 165383,
+      "sha256": "47eb5f97467df769261421d54a5bea1131c9fb9b6388791d38bb6574335b64bf"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_lv.qm",
+      "size": 63,
+      "sha256": "addeca285282338294f24ca50d37d08a5f68d3785d0a94af86dd4ec8f2a3b449"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_nl.qm",
+      "size": 91,
+      "sha256": "39e870cbd25c0f97fa9b1828d5ea1ed9849857a2e26c5321b3f13c76be8f0548"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_nn.qm",
+      "size": 91,
+      "sha256": "4e544e23f75eafe1553dc896973db23b5795cd243786d5c653cc0f36a46ca74f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_pl.qm",
+      "size": 99,
+      "sha256": "e6890afa0caf0f6db0248e4c94f6016b8ec8bc266f1e0e9b8f01e8ea912cf968"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_pt_BR.qm",
+      "size": 106,
+      "sha256": "0e24c58e35271853f8cdfb3f0f7b0741b5a9a588e43cdec62ae85a3842771e0a"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_pt_PT.qm",
+      "size": 70334,
+      "sha256": "2c1e7bbf5168a64b43752dd4c547601c0bde6d610f8671fa3e3af38597e84783"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_ru.qm",
+      "size": 102,
+      "sha256": "1b388e2d6d1bd405603e794e498c6d7ec5f5a5ad819243546f6399181da36758"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_sk.qm",
+      "size": 95,
+      "sha256": "840c3b01c89df976fc1d2e5bfc6fc84b65666b8a3ceb4cbf5aa0c22af3d2a383"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_sl.qm",
+      "size": 228428,
+      "sha256": "c44e0313a9414cc0e490b65b0c036fa11bca959353b228886547bc2c8492034f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_sv.qm",
+      "size": 153,
+      "sha256": "030f0cceee2fc81b81a78c9720601b77419beb959c586e7621581727b77ab7b0"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_tr.qm",
+      "size": 84,
+      "sha256": "59e8a0c411be3b0802a68561b090f182099d6b75c4fe46f398e55f11528e11b9"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_uk.qm",
+      "size": 102,
+      "sha256": "053ec1f677c4dba48c6a97eb28f4fc78c1511324d1843d7f4cec2c7c00a66145"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_zh_CN.qm",
+      "size": 99,
+      "sha256": "c0e29d32c9540a7e78643b74214e633c56f6ab11f018e516629f2c11b1fb09fc"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qt_zh_TW.qm",
+      "size": 99,
+      "sha256": "24e226954491689549a1a1990db3b8cb78888008d8163b2fd2442b772b6d1b5f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_ar.qm",
+      "size": 160017,
+      "sha256": "e03fe68d83201543698fd7fe267dd5dfc5bfd195147e74ff2f19ac3491401263"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_bg.qm",
+      "size": 165337,
+      "sha256": "e448ac9e3f16c29eb27af3012efe21052daa78fabfb34cd6dff2f69ee3bd3cdb"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_ca.qm",
+      "size": 209899,
+      "sha256": "005b0aa0c9a5b930dfdd870661958a8069bbec862d75f98bce20bf7401bea13d"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_cs.qm",
+      "size": 174701,
+      "sha256": "03028b42df5479270371e4c3bdc7df2f56cbbe6dda956a2864ac6f6415861fe8"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_da.qm",
+      "size": 181387,
+      "sha256": "7d1e5ca3310b54d104c19bf2abd402b38e584e87039a70e153c4a9af74b25c22"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_de.qm",
+      "size": 223404,
+      "sha256": "9cb5504dee6ef0d4d4be8ba2e34ba8294018a9e0ec810ceaf5e973d57a283434"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_en.qm",
+      "size": 33,
+      "sha256": "494ac9a2b2cb2fdeced353f4a9f898ed8dcf616e9bc667438c62681e3f7f79cf"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_es.qm",
+      "size": 165170,
+      "sha256": "4ffda56ba3bb5414ab0482d1dde64a6f226e3488f6b7f3f11a150e01f53fa4c8"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_fa.qm",
+      "size": 148156,
+      "sha256": "f78e59b5bdd586181a999034ba418868ed17fe9c05707fb65e523f70e92253d2"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_fi.qm",
+      "size": 179941,
+      "sha256": "e47fe13713e184d07fa4495dde0c589b0e8f562e91574a3558a9363443a4fa72"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_fr.qm",
+      "size": 159463,
+      "sha256": "314243a55c32679ad473fdfe48dc7d66e973ad0fc8bf2164480c58dddb50c1a7"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_gd.qm",
+      "size": 189580,
+      "sha256": "63b439dd44139aa3aed54c2ebe03fa9bc77f22c14ed8fba8eff2608445bb233d"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_he.qm",
+      "size": 138690,
+      "sha256": "e1ebca16afe8994356f81ca007fbdb9ddf865842010fe908923d873b687cad3f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_hr.qm",
+      "size": 149711,
+      "sha256": "bb9eec9a9a652c1340dc75eb2e749be50df00f885b3d6900dfc76799c45b244d"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_hu.qm",
+      "size": 205885,
+      "sha256": "98463295539d769c8645a0b7fb95ad38454cfd0b14f36af485513f036ddbbbc6"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_it.qm",
+      "size": 161166,
+      "sha256": "7808ed542a7833c4bd94ec8bdfbbca00bb4f2fe15979b9121ce3249323687300"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_ja.qm",
+      "size": 129913,
+      "sha256": "2b9581c69b975f59be505b127cd3c19d403ef3d12e0e8386fb97238223e9c1df"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_ka.qm",
+      "size": 201105,
+      "sha256": "e55e4b72fa620bebee5297ca59dfe2f49894a1e544f2b7485b1cfd8829289d6f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_ko.qm",
+      "size": 156799,
+      "sha256": "0179ed1b136e1cb3f583351eaa2c545ba3d83a6ee3f82c32505926a1a5f5f183"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_lg.qm",
+      "size": 239242,
+      "sha256": "d25972c3de43449d24d9c9fe629d1b38320290a137234c218103f148b4ef9897"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_lv.qm",
+      "size": 153608,
+      "sha256": "846e047573ae40c83671c3ba7f73e27efc24b98c82701da0df9973e574178bb2"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_nl.qm",
+      "size": 202861,
+      "sha256": "f61513bcdbb6ad800585f9437a95d018aab17fa12ee414aa31462ff279d8240e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_nn.qm",
+      "size": 196424,
+      "sha256": "983734b40aa4d250421ba0d1614416cb8b424d6f140f4a7dbf8b11e65eef63dc"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_pl.qm",
+      "size": 162962,
+      "sha256": "3cf6b5c14d5eb0cf81e9af2066e66b3aa579a6b9b3c323ed670761f6254a8c54"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_pt_BR.qm",
+      "size": 208516,
+      "sha256": "8344f5bc333c45d37cfd425a09124eb11f12439f33737ec0b8683d04a416746e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_ru.qm",
+      "size": 203767,
+      "sha256": "3da6605668f9178d11a838c4515478084dcfb4f9cf22f99d7a92b492db9c224b"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_sk.qm",
+      "size": 125763,
+      "sha256": "d586ae2c314074cf398417fdecb40709d5478dfeb0a67c2fe60d509ee9b59ed7"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_sv.qm",
+      "size": 197334,
+      "sha256": "53a7e6141af5bf1a3e97bebdab6578abbbd798c8f17ef7c5ac1623a004d46c1f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_tr.qm",
+      "size": 248720,
+      "sha256": "353fdfd7165659a49212e7a25bf91c0a71588e52c836f7496640f26782414634"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_uk.qm",
+      "size": 158274,
+      "sha256": "51b8ff55b37dc5907d637a8ddda12fbe816852b0244c74eb4f0fb84867a786e0"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_zh_CN.qm",
+      "size": 147222,
+      "sha256": "0481a9b92a6f0578400e960a7d5ee70217a6a450eaf7f98b7d32b8dbd0d58616"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/translations/qtbase_zh_TW.qm",
+      "size": 126185,
+      "sha256": "21012b2b427f8d09d31ce9cae582ca27955b478ca3dc2ec18a3068d808638c6a"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/VCRUNTIME140.dll",
+      "size": 116960,
+      "sha256": "a3c9fef4310f6ac4956c74225bd2bc84c1ddba3ee68bc5df9a298fda15174f5d"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/PySide6/VCRUNTIME140_1.dll",
+      "size": 42208,
+      "sha256": "ef49427bb960446b6d52b8226e8a0dfcb585d0d9a8575874b2cecd965073d2a2"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/python3.dll",
+      "size": 71984,
+      "sha256": "418cbd58ec56b6ac75b3000b30428ca33339425685b980fe444f0bfdcae7d94e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/python312.dll",
+      "size": 6985520,
+      "sha256": "0ca3acbf9ce7165a4e3779fa9ddececa652af781b22c2bd2ba377d0d6b4c9c01"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/rapidocr/__init__.pyi",
+      "size": 553,
+      "sha256": "395fe9059dabb8578b15a2b273dc2545f6a9373dc614c24b2d035a6dbe4057a8"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/rapidocr/config.yaml",
+      "size": 4225,
+      "sha256": "06623941e188461a0bc263fe16175cb5e5f6f6b01f4387e546d3a741569fc021"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/rapidocr/default_models.yaml",
+      "size": 85382,
+      "sha256": "90e0159dead16c21adbf000014a46043c981ae097f041d92d8b19a52c2f2ed9a"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/rapidocr/inference_engine/pytorch/networks/arch_config.yaml",
+      "size": 10904,
+      "sha256": "ed6bce487a03bc5f619a631c50509fcdf89b98b5640a215c56fc8bbe751904a6"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/rapidocr/models/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "size": 585532,
+      "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/rapidocr/models/PP-OCRv6_det_small.onnx",
+      "size": 9929594,
+      "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/rapidocr/models/PP-OCRv6_rec_small.onnx",
+      "size": 21234383,
+      "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/rapidocr/py.typed",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/select.pyd",
+      "size": 34608,
+      "sha256": "161357b19a682cb7a40c103a7dcc1e4a1a604ca10d9c069da4a451540b6f2638"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/setuptools/_vendor/jaraco/text/Lorem ipsum.txt",
+      "size": 1335,
+      "sha256": "37fedcffbf73c4eb9f058f47677cb33203a436ff9390e4d38a8e01c9dad28e0b"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/shapely/_geometry_helpers.cp312-win_amd64.pyd",
+      "size": 234496,
+      "sha256": "707cb47e19233d313681192f086b22268e72b98adcc21c41e131891c51569180"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/shapely/_geos.cp312-win_amd64.pyd",
+      "size": 51200,
+      "sha256": "5de4fb9704e89549eab873cc7b0e92b49e602d407f61d8eb8d2575a67edd83cd"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/shapely/lib.cp312-win_amd64.pyd",
+      "size": 166912,
+      "sha256": "13aa4a38abab3e313cd42704e258bbc40cb2a68b6820224b9508708d7863ae85"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/Shapely.libs/geos-bf067cd6ff74ee0ad5f3ff52c7ef08c9.dll",
+      "size": 2627584,
+      "sha256": "0948bdb5c70b82e5055b55e9419b78d68372b1d0ec877277fa6e79276f6299b9"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/Shapely.libs/geos_c-6dd9fd915eef8a7928285416bef1e666.dll",
+      "size": 501760,
+      "sha256": "6e65985b30831761887de3217853a720147626b18cb41668cd2bdc43d1bcded1"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/Shapely.libs/msvcp140-0fa7eb792d3fbcf2233e4ea47e9144b9.dll",
+      "size": 557416,
+      "sha256": "0fa7eb792d3fbcf2233e4ea47e9144b9b1309ba8ed5d4731a72fffa8f4f556d6"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/shiboken6/MSVCP140.dll",
+      "size": 550112,
+      "sha256": "4abc2a13083744510b1f0a169fe5620ad71f5ad3292546d331486f1a42b86fde"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/shiboken6/MSVCP140_1.dll",
+      "size": 28384,
+      "sha256": "1c53d8cece84b06f4b33cbda0929c271c8016b41e018e5350d42977924cf7bce"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/shiboken6/Shiboken.pyd",
+      "size": 34016,
+      "sha256": "1bbb27747949b24bc0f6176be73188ef77a83e9db0ac2f933da1b0b7b5e6cb33"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/shiboken6/shiboken6.abi3.dll",
+      "size": 382688,
+      "sha256": "0fe96e805a6001efde58818a1ce6cb425227f74be72f3b10d7c06c7435fefa5a"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/shiboken6/VCRUNTIME140.dll",
+      "size": 116960,
+      "sha256": "7976d6b2b8e78df97a7fd55bff7acc0b04eeec2bc723cec59ad7e31169cadfd0"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/shiboken6/VCRUNTIME140_1.dll",
+      "size": 42208,
+      "sha256": "e68c48dc03f45b4a434fc00d324288923f53d85e986fb63934cf387b11c82e8d"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/sqlite3.dll",
+      "size": 1623344,
+      "sha256": "0741567982c2f68e73723b80e74906f06dcf9834f4341fbd77ced78628893513"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/tqdm-4.70.1.dist-info/entry_points.txt",
+      "size": 39,
+      "sha256": "45e2421fb522dd9ca1e8cd7a1383a1b19d6853b5ad31709f6eda3206118edbd6"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/tqdm-4.70.1.dist-info/INSTALLER",
+      "size": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/tqdm-4.70.1.dist-info/licenses/LICENCE",
+      "size": 1985,
+      "sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/tqdm-4.70.1.dist-info/METADATA",
+      "size": 57366,
+      "sha256": "a5da70b966afea3a759716041bad7187f2ece02c22348cf9e7c0a512bbf15f57"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/tqdm-4.70.1.dist-info/RECORD",
+      "size": 4551,
+      "sha256": "de8b28e2f2c0912d08a101eb0a2f9874a755b7d722e4dd259550fc920e7c2394"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/tqdm-4.70.1.dist-info/top_level.txt",
+      "size": 5,
+      "sha256": "34b89424d7e673d02dd79b3b254462c2fa8c123522f46e4f30646b98c6333523"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/tqdm-4.70.1.dist-info/WHEEL",
+      "size": 91,
+      "sha256": "61532836a2b3111b7ec23519c09df7c41180c27165fb872a6d8913b566b88ad1"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/ucrtbase.dll",
+      "size": 1362264,
+      "sha256": "3239227d27667ba20d10a880751924e5719de0078f9fce232d149d383f7681f6"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/unicodedata.pyd",
+      "size": 1143600,
+      "sha256": "f27c02636e6006f6dd074ea2e054e133efaed32b101a973c9bb9dd999bee3207"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/vcruntime140.dll",
+      "size": 178616,
+      "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/vcruntime140_1.dll",
+      "size": 50112,
+      "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/_internal/yaml/_yaml.cp312-win_amd64.pyd",
+      "size": 253952,
+      "sha256": "4fd0e84f50261ed0886cffcdd8008b055af3352546e649c3d741b50eae1f9b5f"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/assets/cc7_logo.png",
+      "size": 16681,
+      "sha256": "93ea488293cdd016a98c735a464a55e032f83650e36aba4d9e7ca9afdf988ad0"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/BUILD_INFO.json",
+      "size": 12675,
+      "sha256": "2dfd0537f754c5f53154bede186124e417824ff683716466e3aa33c5d70e0a67"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/civil_reference/Виды работ и код.xlsx",
+      "size": 9721,
+      "sha256": "f05b92584382a0942ef0b6dda096fef251b2b7ace1acea653fcc94563252d02a"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/docs/1C_EXCHANGE_CONTRACT.md",
+      "size": 7787,
+      "sha256": "a50b0e2ada85ea83544f7779f3ba5d75fe8b1b2c18f86d03a823cf098bb12757"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/docs/EXCEL_FORMAT.md",
+      "size": 5239,
+      "sha256": "cc04394d759995d40ebf430018264fadcbf994a3052a1d3bd2e2649435e518c2"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/docs/УДАЛЕНИЕ_СТАРЫХ_ВЕРСИЙ.md",
+      "size": 2540,
+      "sha256": "040a9ce431cc5159815d9480fd2282bc6708135f6cbe1d4fb3d51755d823b05b"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/reference/Виды работ общие.xls",
+      "size": 167424,
+      "sha256": "eadeb108e865f9c7855e679153dbcedc326c8895abeef06d80f07e725a5a0cc0"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/reference/ВсеУчасткиТрубопроводовNVK1C.xlsx",
+      "size": 624698,
+      "sha256": "638a6934e2bf055ddeedd099a7a3e69f38c5335fe28042c3e503e95013c9b8c5"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/reference/Объединённые участки и координаты.xlsx",
+      "size": 417482,
+      "sha256": "7c748eee77a6fe2e940f75d205dbf81549a6d817204ebb5dd5a00f7f773b5d72"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/RFI_Desktop.exe",
+      "size": 10507507,
+      "sha256": "d2c2b0663b69576481be757242deddbc46f061d61984bf7372499866c0a87954"
+    },
+    {
+      "path": "release_01508/RFI_Desktop/ИНСТРУКЦИЯ.md",
+      "size": 19995,
+      "sha256": "f42ce53668970790011ee927dc98990797b732b1e804e4155c42b444dfe1b3fe"
+    },
+    {
+      "path": "reference/NVK_Buffer.xlsx",
+      "size": 11451,
+      "sha256": "fee4a696a8758bbf086c47a0c13865ed6f625f535957365d67089d68daf9d6d7"
+    },
+    {
+      "path": "reference/NVK_Materials.xlsx",
+      "size": 1519249,
+      "sha256": "6a6bef0088663142e900c818542216d2e720051eac8692a8c393c1f141ae567a"
+    },
+    {
+      "path": "reference/NVK_RFI_Common.xlsx",
+      "size": 15973559,
+      "sha256": "a0960dfe04707abde0d666640dc450dc17029fdc49f2c9d9597bbc13763debe5"
+    },
+    {
+      "path": "reference/NVK_Works.xlsx",
+      "size": 9926,
+      "sha256": "c93d0133c6b271216823d3793c122898f47802252d59da4eeef96d555157dd57"
+    },
+    {
+      "path": "reference/RFI_Register.xlsx",
+      "size": 115636624,
+      "sha256": "f3a87655ed224ede37980a8df43d14433ce3e1b8f14d8dacdc2fa91edb64eb65"
+    },
+    {
+      "path": "reference/Виды работ общие.xls",
+      "size": 167424,
+      "sha256": "eadeb108e865f9c7855e679153dbcedc326c8895abeef06d80f07e725a5a0cc0"
+    },
+    {
+      "path": "civil_reference/Виды работ и код.xlsx",
+      "size": 9721,
+      "sha256": "f05b92584382a0942ef0b6dda096fef251b2b7ace1acea653fcc94563252d02a"
+    },
+    {
+      "path": "models/ocr/ch_PP-OCRv4_det_mobile.onnx",
+      "size": 4745517,
+      "sha256": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+    },
+    {
+      "path": "models/ocr/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "size": 585532,
+      "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+    },
+    {
+      "path": "models/ocr/cyrillic_PP-OCRv5_rec_mobile.onnx",
+      "size": 8074092,
+      "sha256": "90f761b4bfcce0c8c561c0cb5c887b0971d3ec01c32164bdf7374a35b0982711"
+    }
+  ]
+}
