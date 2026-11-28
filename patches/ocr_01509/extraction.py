@@ -1,5 +1,6 @@
 """Recognize named section endpoints on drawings and check their Excel spelling."""
 
+from decimal import Decimal
 from .scheme_coordinates import is_retired_coordinate
 
 _SECTION_ENDPOINT = re.compile(r'section_(?:from|to)(?:__\d+)?')
@@ -43,11 +44,12 @@ def _registered_section_pairs(path, size, modified):
         network = re.search(r'\(([^()]+)\)\s*$', row.get('C', ''))
         pair = tuple(row.get(column, '').strip() for column in 'DE')
         if code and network and all(value and value != '-' for value in pair):
-            pairs[code[0].upper(), network[1].strip().upper()].add(pair)
+            points = tuple(_catalog_point(row.get(column, '')) for column in 'FG')
+            pairs[code[0].upper(), network[1].strip().upper()].add((pair, points))
     return pairs
 
 
-def _section_registry(candidates, pages=()):
+def _section_registry(candidates, pages=(), *, include_coordinates=False):
     codes = {match[0].upper() for candidate in candidates
              if candidate.field.split('__', 1)[0] == 'rd_code'
              for match in _RD_BASE.finditer(candidate.value)}
@@ -62,10 +64,10 @@ def _section_registry(candidates, pages=()):
         registry = _registered_section_pairs(path, stat.st_size, stat.st_mtime_ns)
     except (OSError, ValueError, KeyError, _nv_zip.BadZipFile, _nv_xml.ParseError):
         return set(), False
-    pairs = {pair for (code, network), values in registry.items()
-             if (not codes or code in codes) and (not networks or network in networks)
-             for pair in values}
-    return pairs, len(codes) == len(networks) == 1
+    rows = {row for (code, network), values in registry.items()
+            if (not codes or code in codes) and (not networks or network in networks)
+            for row in values}
+    return (rows if include_coordinates else {pair for pair, _ in rows}), len(codes) == len(networks) == 1
 
 
 def _section_line_evidence(page):
@@ -93,7 +95,7 @@ _PROFILE_FOOTNOTE = re.compile(
 _LEGEND_CODE_LINE = re.compile(r'^\s*([A-ZА-ЯЁ])\s*[-—–:=]\s*(.+)', re.I)
 _LEGEND_TITLE = re.compile(r'условн\w*\s+обозн\w*', re.I)
 _PROFILE_NODE_ROW = re.compile(r'номер\s+колод\w*.*точк', re.I)
-_PRESENTED_TITLE = re.compile(r'^\s*к\s*пред[ъь]?я[вд]л\w*', re.I)
+_PRESENTED_TITLE = re.compile(r'^\s*(?:к\s*пред[ъь]?я[вд]л\w*|объ[ёе]мы\s+по\s+RFI|предъявляемые\s+объ[ёе]мы)\s*:?', re.I)
 _VOLUME_LINE = re.compile(
     r'^\s*(?:(?:длин[аоы]|объ[её]м|количество|площадь)\s+)?'
     r'(?P<material>[А-ЯЁA-Z][^—–:=]*?)\s*[-—–:=]\s*'
@@ -225,12 +227,197 @@ def _reread_profile_columns(document, pairs, engine, cancel_event):
                                                   next(iter(readings)), 'ocr-profile-label'))
 
 
+_DRAWING_COORDINATES = {
+    'measured_from': 'Координаты со схемы от',
+    'measured_to': 'Координаты со схемы до',
+}
+_AXIS_READING = re.compile(r'(\d{2})\s*([А-ЯЁA-Z56])\s*\+\s*(\d+[.,]\d+)', re.I)
+
+
+def _read_drawing_point(text):
+    normalized = []
+    for match in _AXIS_READING.finditer(text.upper()):
+        grid, axis, offset = match.groups()
+        axis = axis.translate(str.maketrans({'5': 'Б', '6': 'Б', 'A': 'А', 'B': 'Б', 'В': 'Б'}))
+        normalized.append(f'{grid}{axis}+{offset.replace(".", ",")}')
+    if len(normalized) != 2:
+        return None
+    value = ' — '.join(normalized)
+    point = _catalog_point(value)
+    if point is None or point[0][1] == point[1][1]:
+        return None
+    return value, point
+
+
+def _drawing_coordinate_pair(page):
+    # The text accompanying the profile repeats the measured start/end
+    # coordinates. A complete statement has four axes belonging to two points.
+    statements = {}
+    for item in _profile_items(page):
+        text = item.text
+        if not re.search(r'координат|coordinates?', text, re.I):
+            continue
+        axes = list(_AXIS_READING.finditer(text))
+        if len(axes) != 4:
+            continue
+        pieces = [text[axes[i].start():axes[i+1].end()] for i in (0, 2)]
+        readings = tuple(_read_drawing_point(piece) for piece in pieces)
+        if all(readings):
+            statements.setdefault(readings, item.evidence)
+    return next(iter(statements.items())) if len(statements) == 1 else None
+
+
+_FACTUAL_COORDINATE_ROW = re.compile(r'ф[ао]ктическ\w*\s+координ[ао]т\w*\s+оси', re.I)
+
+
+def _profile_coordinate_pair(page):
+    items = _profile_items(page)
+    captions = [item for item in items if _FACTUAL_COORDINATE_ROW.search(item.text)]
+    columns = _profile_node_columns(page)
+    if len(captions) != 1:
+        return None
+    _, top, right, bottom = captions[0].box
+    center = (top + bottom) / 2
+    cells = [item for item in items if item.box[0] > right and
+             any(char in item.text for char in '()') and
+             item.box[1] - 4 <= center <= item.box[3] + 4 and len(_AXIS_READING.findall(item.text)) == 1]
+    reread = [cell for cell in cells if cell.evidence.method == 'ocr-profile-axis']
+    if len(reread) >= 4:
+        cells = reread
+    if len(cells) < 4:
+        return None
+    anchors = [columns[0][0].box[0], columns[-1][0].box[0]] if len(columns) >= 2 else [
+        min(i.box[0] for i in cells), max(i.box[0] for i in cells)]
+    points = []
+    for anchor in anchors:
+        nearby = [cell for cell in cells if abs(cell.box[0] - anchor) <= 65]
+        alternatives = {}
+        for left in nearby:
+            for right_cell in nearby:
+                gap = right_cell.box[0] - left.box[0]
+                if not 4 <= gap <= 19:
+                    continue
+                point = _read_drawing_point(left.text + ' ' + right_cell.text)
+                if point:
+                    distance = abs((left.box[0] + right_cell.box[0]) / 2 - anchor)
+                    if point not in alternatives or distance < alternatives[point][0]:
+                        alternatives[point] = (distance, [left.evidence, right_cell.evidence])
+        if not alternatives:
+            return None
+        ranked = sorted(alternatives, key=lambda reading: alternatives[reading][0])
+        if len(ranked) > 1 and alternatives[ranked[1]][0] - alternatives[ranked[0]][0] < 4:
+            return None
+        points.append((ranked[0], alternatives[ranked[0]][1]))
+    if points[0][0] == points[1][0]:
+        return None
+    return tuple(point for point, _ in points), [e for _, source in points for e in source]
+
+
+def _reread_coordinate_strip(document, engine, cancel_event, progress):
+    import fitz
+    import io
+    from PIL import Image
+
+    if not engine.available:
+        return
+    with fitz.open(document.path) as pdf:
+        for page in document.pages:
+            if _cancelled(cancel_event):
+                return
+            if page.kind not in {'diagram', 'unknown'} or page.method not in {'ocr', 'pdf-text+ocr', 'partial'}:
+                continue
+            if _drawing_coordinate_pair(page):
+                continue
+            captions = [item for item in _profile_items(page) if _FACTUAL_COORDINATE_ROW.search(item.text)]
+            if len(captions) != 1:
+                continue
+            _, top, right, bottom = captions[0].box
+            angle = (page.rotation + page.ocr_rotation) % 360
+            width, height = (page.height, page.width) if angle in (90, 270) else (page.width, page.height)
+            columns = _profile_node_columns(page)
+            end = columns[-1][0].box[2] + 42 if len(columns) >= 2 else width * .76
+            bounds = (right + 5, top - 28, min(end, width), bottom + 11)
+            source = pdf[page.number - 1]
+            clip = fitz.Rect(_reading_bbox(bounds, (-angle) % 360, width, height)) & source.rect
+            if clip.is_empty or max(clip.width, clip.height) > 850:
+                continue
+            if progress:
+                progress(page.number, len(pdf), 'Читаются фактические координаты границ на схеме')
+            scale = 4
+            pix = source.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=clip, alpha=False)
+            rotation = (angle - 90) % 360
+            with Image.open(io.BytesIO(pix.tobytes('png'))) as image:
+                rotated = image.rotate(rotation, expand=True)
+                rotated_width, rotated_height = rotated.size
+                buffer = io.BytesIO()
+                rotated.save(buffer, format='PNG')
+            result = engine.recognize(buffer.getvalue(), cancel_event=cancel_event)
+            for word in result.words:
+                if not _AXIS_READING.search(word.text):
+                    continue
+                local = _reading_bbox(word.bbox, (-rotation) % 360, rotated_width, rotated_height)
+                box = tuple((value + (pix.x if i % 2 == 0 else pix.y)) / scale
+                            for i, value in enumerate(local))
+                page.evidence.append(Evidence(document.id, page.number, box, word.text, 'ocr-profile-axis'))
+
+
+def _coordinate_match(measured, registered):
+    if registered is None:
+        return False
+    return all(
+        (grid, axis) == (ref_grid, ref_axis) and abs(offset - ref_offset) <= Decimal('0.50')
+        for (grid, axis, offset), (ref_grid, ref_axis, ref_offset) in
+        zip(sorted(measured), sorted(registered))
+    )
+
+
+def _reconcile_drawing_coordinates(pages, rows, sections):
+    coordinates = {}
+    for page in pages:
+        found = _drawing_coordinate_pair(page)
+        if found:
+            readings, evidence = found
+            found = readings, [evidence]
+        else:
+            found = _profile_coordinate_pair(page)
+        if not found:
+            continue
+        readings, evidence = found
+        matches = set()
+        for pair, registered in rows:
+            for reverse, read in enumerate((readings, readings[::-1])):
+                if all(_coordinate_match(point, ref) for (_, point), ref in zip(read, registered)):
+                    matches.add((pair, reverse))
+        named = {pair for pair, (_, sources) in sections.items()
+                 if any(item.page == page.number for side in sources for item in side)}
+        if named:
+            matches = {option for option in matches if option[0] in named}
+        if len(matches) == 1:
+            pair, reverse = next(iter(matches))
+            coordinates.setdefault(pair, (readings[::-1] if reverse else readings, evidence, True))
+            sections.setdefault(pair, ((True, True, True), (evidence, evidence)))
+        elif len(named) == 1:
+            # Show measurements even when the spreadsheet does not confirm
+            # them. Keep the PDF order and leave the assignment for review.
+            coordinates.setdefault(next(iter(named)), (readings, evidence, False))
+        else:
+            coordinates.setdefault((None, page.number), (readings, evidence, False))
+    return coordinates
+
+
 def _presented_materials(page):
     items = _profile_items(page)
     headings = [item for item in items if _PRESENTED_TITLE.match(item.text)]
+    fallback = not headings
+    if fallback and _PROFILE_TITLE.search(page.text):
+        width = page.height if (page.rotation + page.ocr_rotation) % 180 else page.width
+        headings = [item for item in items if item.box[0] > width * .66
+                    and re.match(r'длин[аоы]\s+(?:трубы|футляра)\b', item.text, re.I)
+                    and _VOLUME_LINE.match(item.text)]
     if not headings:
         return None
     legend = defaultdict(dict)
+    markers = defaultdict(set)
     legend_titles = [item for item in items if _LEGEND_TITLE.search(item.text)]
     for item in items:
         if legend_titles and not any(
@@ -241,15 +428,26 @@ def _presented_materials(page):
             kind = 'Футляр' if match[1].lower().startswith('футляр') else 'Труба'
             label = f'{kind} Ø{match[2]}×{match[3].replace(".", ",")}'
             legend[kind].setdefault(label, item.evidence)
+            for symbol in items:
+                if (re.fullmatch(r'[A-ZА-ЯЁ]', symbol.text.strip(), re.I)
+                        and 0 <= item.box[0] - symbol.box[2] <= 55
+                        and abs((item.box[1] + item.box[3]) - (symbol.box[1] + symbol.box[3])) <= 12):
+                    code = _section_key(symbol.text.strip())
+                    legend[code].setdefault(label, item.evidence)
+                    markers[label].add(code)
         else:
             label = None
         if code := _LEGEND_CODE_LINE.match(item.text):
-            legend[_section_key(code[1])].setdefault(label or code[2].strip(), item.evidence)
+            marker, name = _section_key(code[1]), label or code[2].strip()
+            legend[marker].setdefault(name, item.evidence)
+            markers[name].add(marker)
+    material_rows = [item for item in items if re.search(r'обозначени[ея]\s+труб', item.text, re.I)]
     found = {}
+    totals = {}
     for title in headings:
         left, top, _, bottom = title.box
         height = max(bottom - top, 5)
-        for item in sorted(items, key=lambda item: item.box[1]):
+        for item in ([title] if fallback else sorted(items, key=lambda item: item.box[1])):
             if not (top - height / 3 <= item.box[1] <= bottom + 8 * height and
                     abs(item.box[0] - left) <= 3 * height):
                 continue
@@ -268,12 +466,27 @@ def _presented_materials(page):
             if len(descriptions) == 1:
                 material, evidence = next(iter(descriptions.items()))
                 sources.append(evidence)
+                if len(material_rows) == 1:
+                    _, row_top, row_right, row_bottom = material_rows[0].box
+                    for symbol in items:
+                        if (symbol.box[0] > row_right and
+                                row_top - 9 <= (symbol.box[1] + symbol.box[3]) / 2 <= row_bottom + 9
+                                and _section_key(symbol.text.strip()) in markers[material]):
+                            sources.append(symbol.evidence)
             unit = match['unit'].lower().replace('m', 'м').replace(' ', '').rstrip('.')
             unit = {'мп': 'м', 'м2': 'м²', 'м3': 'м³'}.get(unit, unit)
-            line = f'{material} — {match["amount"].replace(".", ",")} {unit}'
-            found.setdefault(line, sources)
+            # OCR can emit the same entry more than once from overlapping
+            # tiles. Count it once, but sum distinct printed entries.
+            key = (material, unit, match['amount'], round(item.box[1] / 5))
+            if key in found:
+                continue
+            found[key] = sources
+            total_key = (material, unit)
+            totals[total_key] = totals.get(total_key, Decimal(0)) + Decimal(match['amount'].replace(',', '.'))
     if found:
-        return '; '.join(found), [e for sources in found.values() for e in sources]
+        lines = [f'{material} — {format(amount, "f").replace(".", ",")} {unit}'
+                 for (material, unit), amount in totals.items()]
+        return '; '.join(lines), [e for sources in found.values() for e in sources]
     return None
 
 def _drawing_section_pairs(pages, registered_pairs, scoped):
@@ -395,7 +608,9 @@ def extract_document(*args, progress=None, **kwargs):
 
     result = _extract_before_drawing_sections(*args, progress=report if progress else None, **kwargs)
     result.candidates[:] = [c for c in result.candidates if not is_retired_coordinate(c.field)]
-    if result.cancelled or _extraction_profile(result.document) == CIVIL:
+    if result.cancelled:
+        return result
+    if _extraction_profile(result.document) == CIVIL:
         return result
 
     document = result.document
@@ -409,31 +624,58 @@ def extract_document(*args, progress=None, **kwargs):
     if any(page.kind == 'diagram' and page.method == 'ocr' for page in document.pages):
         try:
             _reread_profile_columns(document, registry, engine, cancel_event)
+            _reread_coordinate_strip(document, engine, cancel_event, progress)
         except OCRCancelled:
             result.cancelled = document.cancelled = True
             document.status = 'cancelled'
             return result
         except (OSError, ValueError, RuntimeError) as exc:
             document.warnings.append(f'Не удалось перечитать обозначения участков: {exc}')
-    sections = _drawing_section_pairs(result.document.pages, registry, scoped)
+    pages = [page for page in document.pages if page.kind in {'diagram', 'unknown'}
+             and page.method not in {'skipped', 'error'}]
+    sections = _drawing_section_pairs(pages, registry, scoped)
+    coordinate_rows, _ = _section_registry(candidates, pages, include_coordinates=True)
+    coordinates = _reconcile_drawing_coordinates(pages, coordinate_rows, sections)
+    profile_pages = {page.number for page in pages if _FACTUAL_COORDINATE_ROW.search(page.text)}
+    coordinate_pages = {e.page for _, evidence, _ in coordinates.values() for e in evidence}
+    for number in sorted(profile_pages - coordinate_pages):
+        document.warnings.append(f'Лист {number}: обе координаты границ не прочитаны полностью; нужна сверка.')
     candidates[:] = [c for c in candidates if c.field != 'section' and not _SECTION_ENDPOINT.fullmatch(c.field)]
     by_page = defaultdict(set)
     pairs_by_slot = {}
+    slots_by_pair = {}
     for slot, (pair, (_, sources)) in enumerate(sections.items(), 1):
         suffix = f'__{slot}' if slot > 1 else ''
         pairs_by_slot[suffix] = pair
+        slots_by_pair[pair] = suffix
         for field, value, evidence in zip(('section_from', 'section_to'), pair, sources):
             candidates.append(Candidate(field + suffix, value, list(evidence), needs_review=True,
                                         reason=_VERIFIED_DRAWING_SECTION, original_value=value))
         for item in (*sources[0], *sources[1]):
             by_page[item.page].add(suffix)
+    free_slot = len(sections) + 1
+    unmatched_pages = {}
+    for pair, (readings, evidence, matched) in coordinates.items():
+        suffix = slots_by_pair.get(pair)
+        if suffix is None:
+            suffix = f'__{free_slot}' if free_slot > 1 else ''
+            unmatched_pages[evidence[0].page] = suffix
+            free_slot += 1
+        reason = ('Координаты со схемы, порядок подтверждён справочником Excel.' if matched else
+                  'Координаты со схемы в порядке PDF; сверка со справочником не подтвердила направление.')
+        for field, (value, _) in zip(_DRAWING_COORDINATES, readings):
+            candidates.append(Candidate(field + suffix, value, evidence, needs_review=not matched,
+                                        reason=reason, selected=matched, original_value=value))
     volumes = [(page, entry) for page in result.document.pages
                if page.kind in {'diagram', 'unknown'} and page.method not in {'skipped', 'error'}
                and (entry := _presented_materials(page))]
     for page, (value, evidence) in volumes:
         slots = by_page[page.number]
-        if not sections and len(volumes) == 1:
-            slots = {''}
+        if not slots:
+            if page.number not in unmatched_pages:
+                unmatched_pages[page.number] = f'__{free_slot}' if free_slot > 1 else ''
+                free_slot += 1
+            slots = {unmatched_pages[page.number]}
         if len(slots) > 1:
             # A single total on a sheet covering multiple registered ranges.
             # Keep it in one cell with its scope and never repeat or split it.

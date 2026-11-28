@@ -1,12 +1,13 @@
 """Keep section requisites and candidate source navigation independent."""
 
-from .extraction import _RFI_VOLUME_FIELD, _RFI_VOLUME_LABEL, _VERIFIED_DRAWING_SECTION
+from .extraction import _DRAWING_COORDINATES, _RFI_VOLUME_FIELD, _RFI_VOLUME_LABEL, _VERIFIED_DRAWING_SECTION
 from .scheme_coordinates import is_retired_coordinate
 
 _CLIPBOARD_SECTION_COLUMNS += ((_RFI_VOLUME_FIELD, _RFI_VOLUME_LABEL),)
 _CLIPBOARD_COLUMNS = (*_CLIPBOARD_COLUMNS, (_RFI_VOLUME_FIELD, _RFI_VOLUME_LABEL))
 _CLIPBOARD_FIELDS_BY_LABEL[_RFI_VOLUME_LABEL] = _RFI_VOLUME_FIELD
 HEADER_FIELDS[_RFI_VOLUME_FIELD] = _RFI_VOLUME_LABEL
+HEADER_FIELDS.update(_DRAWING_COORDINATES)
 
 _COORDINATE_LABELS = {'Координаты от', 'Координаты до', 'Координаты от и до'}
 
@@ -28,21 +29,28 @@ _card_field_before_volumes = _card_field
 
 
 def _card_field(key):
-    return key.split('__', 1)[0] == _RFI_VOLUME_FIELD or _card_field_before_volumes(key)
+    return key.split('__', 1)[0] in {_RFI_VOLUME_FIELD, *_DRAWING_COORDINATES} or _card_field_before_volumes(key)
 
 def _card_coordinate_layout(project):
     fields = set(project.header) | {candidate.field for candidate in project.candidates}
     slots = {1} | {int(match[1] or 1) for field in fields
                    if (match := _SECTION_REQUISITE_PATTERN.fullmatch(field))}
+    for field in fields:
+        base, _, suffix = field.partition('__')
+        if suffix.isdecimal() and base in {_RFI_VOLUME_FIELD, *_DRAWING_COORDINATES}:
+            slots.add(int(suffix))
     hidden = set(_requisite_settings(project).get('hidden', []))
     verified = {}
     volumes = {}
+    measurements = {}
     for candidate in project.candidates:
         if candidate.reason == _VERIFIED_DRAWING_SECTION and (candidate.needs_review or candidate.selected):
             source = candidate.original_value or candidate.value
             verified.setdefault(candidate.field, {}).setdefault(source, candidate)
         if candidate.field.split('__', 1)[0] == _RFI_VOLUME_FIELD and candidate.needs_review:
             volumes.setdefault(candidate.field, {}).setdefault(candidate.value, candidate)
+        if candidate.field.split('__', 1)[0] in _DRAWING_COORDINATES:
+            measurements.setdefault(candidate.field, {}).setdefault(candidate.value, candidate)
     rows = []
     for slot in sorted(slots):
         suffix = f' {slot}' if slot > 1 else ''
@@ -62,14 +70,23 @@ def _card_coordinate_layout(project):
                     if candidate.original_value:
                         candidate.value = candidate.original_value
                     _use_scanned_requisite(project, key, candidate)
+        slot_suffix = f'__{slot}' if slot > 1 else ''
         for key, label in zip(keys, _SECTION_REQUISITE_LABELS.values()):
-            if project.header.get('rfi_number') and key not in hidden:
+            if project.header.get('rfi_number') and key not in hidden and (slot == 1 or key in fields):
                 project.header.setdefault(key, '')
             rows.append((key, label + suffix))
-        volume_key = _RFI_VOLUME_FIELD + (f'__{slot}' if slot > 1 else '')
+        for base, label in _DRAWING_COORDINATES.items():
+            key = base + slot_suffix
+            options = measurements.get(key, {})
+            if key not in hidden and not project.header.get(key) and len(options) == 1:
+                measurement = next(iter(options.values()))
+                project.header[key] = measurement.value
+                project.header_originals[key] = measurement.value
+            if key in fields:
+                rows.append((key, label + suffix))
+        volume_key = _RFI_VOLUME_FIELD + slot_suffix
         amounts = volumes.get(volume_key, {})
-        if (len(amounts) == 1 and volume_key not in hidden and not project.header.get(volume_key)
-                and (verified_pair or (not verified and not any(project.header.get(key) for key in keys)))):
+        if len(amounts) == 1 and volume_key not in hidden and not project.header.get(volume_key):
             _use_scanned_requisite(project, volume_key, next(iter(amounts.values())))
         rows.append((volume_key, _RFI_VOLUME_LABEL + suffix))
     return rows
