@@ -1,7 +1,12 @@
 """Keep section requisites and candidate source navigation independent."""
 
-from .extraction import _VERIFIED_DRAWING_SECTION
+from .extraction import _RFI_VOLUME_FIELD, _RFI_VOLUME_LABEL, _VERIFIED_DRAWING_SECTION
 from .scheme_coordinates import is_retired_coordinate
+
+_CLIPBOARD_SECTION_COLUMNS += ((_RFI_VOLUME_FIELD, _RFI_VOLUME_LABEL),)
+_CLIPBOARD_COLUMNS = (*_CLIPBOARD_COLUMNS, (_RFI_VOLUME_FIELD, _RFI_VOLUME_LABEL))
+_CLIPBOARD_FIELDS_BY_LABEL[_RFI_VOLUME_LABEL] = _RFI_VOLUME_FIELD
+HEADER_FIELDS[_RFI_VOLUME_FIELD] = _RFI_VOLUME_LABEL
 
 _COORDINATE_LABELS = {'Координаты от', 'Координаты до', 'Координаты от и до'}
 
@@ -12,34 +17,61 @@ def _common_coordinates(row, project, values):
     return None
 
 
+def _use_scanned_requisite(project, key, candidate):
+    project.header[key] = candidate.value
+    project.header_originals[key] = candidate.value
+    candidate.selected = True
+    candidate.needs_review = False
+
+
+_card_field_before_volumes = _card_field
+
+
+def _card_field(key):
+    return key.split('__', 1)[0] == _RFI_VOLUME_FIELD or _card_field_before_volumes(key)
+
 def _card_coordinate_layout(project):
     fields = set(project.header) | {candidate.field for candidate in project.candidates}
     slots = {1} | {int(match[1] or 1) for field in fields
                    if (match := _SECTION_REQUISITE_PATTERN.fullmatch(field))}
     hidden = set(_requisite_settings(project).get('hidden', []))
     verified = {}
+    volumes = {}
     for candidate in project.candidates:
-        if candidate.reason == _VERIFIED_DRAWING_SECTION and candidate.needs_review:
-            verified.setdefault(candidate.field, {}).setdefault(candidate.value, candidate)
+        if candidate.reason == _VERIFIED_DRAWING_SECTION and (candidate.needs_review or candidate.selected):
+            source = candidate.original_value or candidate.value
+            verified.setdefault(candidate.field, {}).setdefault(source, candidate)
+        if candidate.field.split('__', 1)[0] == _RFI_VOLUME_FIELD and candidate.needs_review:
+            volumes.setdefault(candidate.field, {}).setdefault(candidate.value, candidate)
     rows = []
     for slot in sorted(slots):
         suffix = f' {slot}' if slot > 1 else ''
         keys = _section_keys(slot)
         options = [verified.get(key, {}) for key in keys]
+        verified_pair = False
         if all(len(side) == 1 for side in options):
             pair = [next(iter(side.values())) for side in options]
-            if all(key not in hidden and project.header.get(key, '') in ('', candidate.value)
-                   for key, candidate in zip(keys, pair)):
+            verified_pair = all(
+                key not in hidden and (
+                    not project.header.get(key) or candidate.selected and
+                    _section_node(project.header[key]) == _section_node(candidate.original_value or candidate.value)
+                ) for key, candidate in zip(keys, pair)
+            )
+            if verified_pair:
                 for key, candidate in zip(keys, pair):
-                    if not project.header.get(key):
-                        project.header[key] = candidate.value
-                        project.header_originals[key] = candidate.value
-                        candidate.selected = True
-                        candidate.needs_review = False
+                    if candidate.original_value:
+                        candidate.value = candidate.original_value
+                    _use_scanned_requisite(project, key, candidate)
         for key, label in zip(keys, _SECTION_REQUISITE_LABELS.values()):
             if project.header.get('rfi_number') and key not in hidden:
                 project.header.setdefault(key, '')
             rows.append((key, label + suffix))
+        volume_key = _RFI_VOLUME_FIELD + (f'__{slot}' if slot > 1 else '')
+        amounts = volumes.get(volume_key, {})
+        if (len(amounts) == 1 and volume_key not in hidden and not project.header.get(volume_key)
+                and (verified_pair or (not verified and not any(project.header.get(key) for key in keys)))):
+            _use_scanned_requisite(project, volume_key, next(iter(amounts.values())))
+        rows.append((volume_key, _RFI_VOLUME_LABEL + suffix))
     return rows
 
 
@@ -93,12 +125,28 @@ def _payload_with_section_names(self):
     # Keep the established column builders and the Excel spelling lookup.
     # Earlier builders still expect both legacy column names internally.
     titles, values, unmapped = _payload_before_retiring_coordinates(self)
+    # Historical clipboard formatters can substitute a script lookalike.
+    # Keep the exact Excel spelling for auto-accepted pairs.
+    for field, title in _SECTION_REQUISITE_LABELS.items():
+        exact = defaultdict(set)
+        for candidate in self.project.candidates:
+            if (candidate.selected and candidate.reason == _VERIFIED_DRAWING_SECTION
+                    and candidate.field.split('__', 1)[0] == field
+                    and candidate.value == self.project.header.get(candidate.field)):
+                exact[_section_node(candidate.value)].add(candidate.original_value or candidate.value)
+        column = titles.index(title)
+        parts = values[column].split('\n')
+        for index, part in enumerate(parts):
+            preferred = exact[_section_node(part)] if part else set()
+            if len(preferred) == 1:
+                parts[index] = next(iter(preferred))
+        values[column] = '\n'.join(parts)
     columns = [(title, value) for title, value in zip(titles, values) if title not in _COORDINATE_LABELS]
     return [title for title, _ in columns], [value for _, value in columns], unmapped
 
 
 def _nv_section_rows(titles, values):
-    columns = [titles.index(label) for label in _SECTION_REQUISITE_LABELS.values()]
+    columns = [titles.index(label) for label in (*_SECTION_REQUISITE_LABELS.values(), _RFI_VOLUME_LABEL)]
     sections = [values[column].split('\n') for column in columns]
     for endpoints in zip_longest(*sections, fillvalue=''):
         row = list(values)
