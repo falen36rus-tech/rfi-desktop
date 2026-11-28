@@ -1,5 +1,6 @@
 """Keep section requisites and candidate source navigation independent."""
 
+from .extraction import _VERIFIED_DRAWING_SECTION
 from .scheme_coordinates import is_retired_coordinate
 
 _COORDINATE_LABELS = {'Координаты от', 'Координаты до', 'Координаты от и до'}
@@ -16,10 +17,26 @@ def _card_coordinate_layout(project):
     slots = {1} | {int(match[1] or 1) for field in fields
                    if (match := _SECTION_REQUISITE_PATTERN.fullmatch(field))}
     hidden = set(_requisite_settings(project).get('hidden', []))
+    verified = {}
+    for candidate in project.candidates:
+        if candidate.reason == _VERIFIED_DRAWING_SECTION and candidate.needs_review:
+            verified.setdefault(candidate.field, {}).setdefault(candidate.value, candidate)
     rows = []
     for slot in sorted(slots):
         suffix = f' {slot}' if slot > 1 else ''
-        for key, label in zip(_section_keys(slot), _SECTION_REQUISITE_LABELS.values()):
+        keys = _section_keys(slot)
+        options = [verified.get(key, {}) for key in keys]
+        if all(len(side) == 1 for side in options):
+            pair = [next(iter(side.values())) for side in options]
+            if all(key not in hidden and project.header.get(key, '') in ('', candidate.value)
+                   for key, candidate in zip(keys, pair)):
+                for key, candidate in zip(keys, pair):
+                    if not project.header.get(key):
+                        project.header[key] = candidate.value
+                        project.header_originals[key] = candidate.value
+                        candidate.selected = True
+                        candidate.needs_review = False
+        for key, label in zip(keys, _SECTION_REQUISITE_LABELS.values()):
             if project.header.get('rfi_number') and key not in hidden:
                 project.header.setdefault(key, '')
             rows.append((key, label + suffix))

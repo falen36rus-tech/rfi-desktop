@@ -8,6 +8,7 @@ _SECTION_DRAWING_TITLE = re.compile(
     r'|(?:installation|erection)\s+(?:diagram|drawing|scheme)|as[- ]built\s+(?:survey|geodetic)',
     re.I,
 )
+_VERIFIED_DRAWING_SECTION = 'Участок со схемы, написание и направление сверены со справочником 1С.'
 _REGISTERED_SECTIONS = 'ВсеУчасткиТрубопроводовNVK1C.xlsx'
 _RD_BASE = re.compile(r'\bGCC(?:-[A-Z0-9]+){5}\b', re.I)
 
@@ -70,21 +71,33 @@ def _section_line_evidence(page):
 
 
 def _section_key(value):
-    return _section_label_key(value)[0].translate(_SECTION_HOMOGLYPHS)
+    key = _section_label_key(value)[0]
+    # UP is the Latin transliteration of УП, in addition to mixed-script OCR.
+    key = re.sub(r'(?<![A-ZА-ЯЁ])[UУY][PРП](?=\d)', 'УП', key)
+    return key.translate(_SECTION_HOMOGLYPHS)
+
+
+def _section_prefix_matches(reading, registered):
+    prefix = _section_label_key(reading)[1]
+    return not prefix or prefix == _section_label_key(registered)[1]
 
 
 def _drawing_section_pairs(pages, registered_pairs, scoped):
     by_key = defaultdict(set)
-    for left, right in registered_pairs:
-        by_key[_section_key(left), _section_key(right)].add((left, right))
-        by_key[_section_key(right), _section_key(left)].add((right, left))
+    for pair in registered_pairs:
+        key = tuple(map(_section_key, pair))
+        by_key[key].add((pair, False))
+        if key[::-1] != key or pair[::-1] != pair:
+            by_key[key[::-1]].add((pair, True))
 
     def register(raw):
-        matches = {pair for pair in by_key[tuple(map(_section_key, raw))]
-                   if all(not _section_label_key(value)[1]
-                          or _section_labels_agree(value, label)
-                          for value, label in zip(raw, pair))}
-        return next(iter(matches)) if len(matches) == 1 else raw
+        matches = {(pair, reversed_reading)
+                   for pair, reversed_reading in by_key[tuple(map(_section_key, raw))]
+                   if all(_section_prefix_matches(value, label)
+                          for value, label in zip(raw, pair[::-1] if reversed_reading else pair))}
+        if len({pair for pair, _ in matches}) == 1:
+            return min(matches, key=lambda match: match[1])
+        return None
 
     found = {}
     for page in pages:
@@ -101,9 +114,12 @@ def _drawing_section_pairs(pages, registered_pairs, scoped):
                 if tuple(map(_section_key, pair)) in by_key:
                     matches.append(pair)
             for raw in matches:
-                pair = register(raw)
+                match = register(raw)
+                if match is None:
+                    continue
+                pair, _ = match
                 source = (line, line)
-                score = (pair in registered_pairs or pair[::-1] in registered_pairs, named_drawing, True)
+                score = (True, named_drawing, True)
                 if pair not in found or score > found[pair][0]:
                     found[pair] = (score, source)
                 found_on_page = True
@@ -117,7 +133,7 @@ def _drawing_section_pairs(pages, registered_pairs, scoped):
         possible = {}
         for pair in sorted(registered_pairs):
             sides = [[item for item in labels.get(_section_key(label), ())
-                      if not _section_label_key(item.text)[1] or _section_labels_agree(item.text, label)]
+                      if _section_prefix_matches(item.text, label)]
                      for label in pair]
             if all(len(side) == 1 for side in sides) and sides[0] != sides[1]:
                 possible[pair] = tuple(sides)
@@ -159,10 +175,8 @@ def extract_document(*args, progress=None, **kwargs):
     registry, scoped = _section_registry(candidates)
     sections = _drawing_section_pairs(result.document.pages, registry, scoped)
     candidates[:] = [c for c in candidates if c.field != 'section' and not _SECTION_ENDPOINT.fullmatch(c.field)]
-    for slot, (pair, (score, sources)) in enumerate(sections.items(), 1):
+    for slot, (pair, (_, sources)) in enumerate(sections.items(), 1):
         suffix = f'__{slot}' if slot > 1 else ''
-        reason = ('Участок со схемы, обозначение сверено со справочником 1С.'
-                  if score[0] else 'Участок прочитан на схеме.')
         for field, value, evidence in zip(('section_from', 'section_to'), pair, sources):
-            candidates.append(Candidate(field + suffix, value, list(evidence), needs_review=True, reason=reason))
+            candidates.append(Candidate(field + suffix, value, list(evidence), needs_review=True, reason=_VERIFIED_DRAWING_SECTION))
     return result
