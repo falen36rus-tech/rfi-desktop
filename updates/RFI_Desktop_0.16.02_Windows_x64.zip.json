@@ -1,0 +1,14 @@
+{
+  "version": "0.16.02",
+  "sha256": "9b3a2775857d2c8ecf6810c296c4159479006fab3a19c8db0382e9201db94eaf",
+  "files": [
+    {
+      "path": "RFI_Desktop/RFI_Desktop.exe",
+      "sha256": "2929afff97d1e84c961987bc04d2dc3f7fae53a19afb1159cea39975d87d2bcd"
+    },
+    {
+      "path": "RFI_Desktop/BUILD_INFO.json",
+      "sha256": "666f946f650a644dc95511c15d1dfea0370b8b963ae731763fb53399a6b5fbce"
+    }
+  ]
+}
