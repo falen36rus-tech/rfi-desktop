@@ -11,13 +11,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", required=True, help="Base version, for example 0.15.08")
     parser.add_argument("--version", required=True, help="New version, for example 0.15.09")
+    parser.add_argument("--base-directory", help="Explicit complete base bundle directory")
     parser.add_argument("--patch", action="append", required=True, metavar="MODULE=FILE")
+    parser.add_argument("--change", action="append", default=[], help="Release note")
+    parser.add_argument("--refresh-unpublished-candidate", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     base = root / ("release_" + args.base.replace(".", "")) / "RFI_Desktop"
+    if args.base_directory:
+        base = Path(args.base_directory).resolve()
+    base_info = json.loads((base / 'BUILD_INFO.json').read_text(encoding='utf-8'))
+    if base_info.get('version') != args.base:
+        raise SystemExit('Base metadata version differs from --base')
     target = root / ("release_" + args.version.replace(".", "")) / "RFI_Desktop"
     if target.parent.exists():
-        raise SystemExit("The target release already exists. Choose a new version.")
+        if not args.refresh_unpublished_candidate:
+            raise SystemExit("The target release already exists. Choose a new version.")
+        existing = json.loads((target / 'BUILD_INFO.json').read_text(encoding='utf-8'))
+        if existing.get('version') != args.version or existing.get('base') != args.base:
+            raise SystemExit('Unrecognized unpublished candidate')
     patches = {}
     for value in args.patch:
         module, filename = value.split("=", 1)
@@ -57,11 +69,13 @@ def main():
     entries = [(name, str(pyz), info[3], info[4]) for name, info in archive.toc.items()]
     entries.extend((option, "", 0, "o") for option in archive.options)
     Writer(str(package), entries, "python312.dll")
-    shutil.copytree(base, target)
+    if not target.exists():
+        shutil.copytree(base, target)
     original = (base / "RFI_Desktop.exe").read_bytes()
     (target / "RFI_Desktop.exe").write_bytes(original[:archive._start_offset] + package.read_bytes())
     info = json.loads((target / "BUILD_INFO.json").read_text(encoding="utf-8"))
     info.update(version=args.version, base=args.base)
+    info['changes'] = list(dict.fromkeys([*info.get('changes', []), *args.change]))
     (target / "BUILD_INFO.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
     print(target)
 
